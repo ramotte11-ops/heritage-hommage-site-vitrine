@@ -7,8 +7,10 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Phase privée : accès protégé sur TOUTES les adresses, fichiers statiques
-# compris. Retirer ce bloc uniquement sur GO QG/PO d'ouverture publique.
+# Phase privée : toutes les adresses et ressources sont protégées, sauf
+# la redirection GET/HEAD des slugs publics vers app.herelys.com.
+# Le POST dédié est traité par private-invitation.js (limite native).
+# Au lancement public autorisé, retirer ce bloc et le handler d'invitation.
 [[edge_functions]]
   path = "/*"
   function = "private-access"

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Playfair_Display, EB_Garamond } from "next/font/google";
 import { toast } from "react-toastify";
 import HeritageLogo from "./HeritageLogo";
+import { BUILDER_OWNER_URL } from "./heritage-links";
 import styles from "./HeritageHeader.module.scss";
 
 // Mêmes polices que le Hero Élise (fichiers identiques, servis une seule fois).
@@ -32,7 +33,7 @@ const NAV_ITEMS = [
 const OWNER_SPACE = {
   id: "owner-space",
   label: "Mon espace",
-  href: "https://hommages.netlify.app/owner",
+  href: BUILDER_OWNER_URL,
 };
 
 const PENDING_SECTION = "Cette section arrive bientôt.";

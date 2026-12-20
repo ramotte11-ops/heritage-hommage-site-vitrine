@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { INVITATION_PATH, publicMemorialLocation } from "./lib/public-memorial-routing.js";
 
 // Site vitrine HERITAGE — pages réellement publiées.
 //
@@ -18,6 +19,13 @@ export function middleware(request) {
   if (process.env.NODE_ENV !== "production") return NextResponse.next();
 
   const { pathname } = request.nextUrl;
+  const memorial = publicMemorialLocation(request.nextUrl, request.method);
+  if (memorial) return NextResponse.redirect(memorial, 302);
+  // The separately rate-limited Edge handler owns this POST. There is no
+  // Next.js page at the path if the handler is unavailable.
+  if (pathname === INVITATION_PATH && request.method === "POST") {
+    return NextResponse.next();
+  }
   if (pathname === "/index-09" || pathname === "/index-09/") {
     const url = request.nextUrl.clone();
     url.pathname = "/";
