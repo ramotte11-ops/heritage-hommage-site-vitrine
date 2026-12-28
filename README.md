@@ -1,3 +1,30 @@
+# HERITAGE Hommage — site vitrine
+
+## Langues
+
+| Langue | Adresse | Textes |
+|---|---|---|
+| Français | `/` | `data/heritage-textes/fr.js` |
+| Anglais (américain) | `/en` | `data/heritage-textes/en.js` |
+| Espagnol (« usted ») | `/es` | `data/heritage-textes/es.js` |
+
+- **Modifier un texte** : changer la même ligne dans les trois fichiers. `npm test` refuse un texte manquant, vide ou resté en français.
+- **Choix de la langue** : `lib/language-routing.js`, à la racine `/` seulement. Un choix (`/?langue=en`) est gardé un an dans le cookie `heritage_langue`, qui ne contient que ce code.
+- **Film** : `data/heritage-films.js`. Une langue sans film masque la section. Dépôt public : ne pas y déposer le film avant la décision d'ouverture.
+- **Pages d'information** : versions de travail, en français seulement.
+
+Les pages publiées sont dans `app/(fr)`, `app/(en)` et `app/(es)`. Les démos du template d'origine sont dans `app/(demos)` : elles ne répondent pas en production.
+
+## Vérifier
+
+```bash
+npm ci
+npm test
+npm run build
+```
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

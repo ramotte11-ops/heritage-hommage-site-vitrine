@@ -1,9 +1,8 @@
 "use client";
 import { useState } from "react";
 import { getImageProps } from "next/image";
-import { toast } from "react-toastify";
 import styles from "./HeritageFreeNotice.module.scss";
-import { BUILDER_CREATE_URL } from "./heritage-links";
+import { builderCreateUrl } from "./heritage-links";
 
 // Section « Publiez un avis de décès gratuitement » — transformation HERITAGE de
 // la section Reeni « Latest Portfolio » (components/homes/home-9/Portfolio.jsx,
@@ -15,10 +14,6 @@ import { BUILDER_CREATE_URL } from "./heritage-links";
 // Le sélecteur Clair / Sombre ne change QUE l'image (démonstration visuelle).
 // Le bouton principal en est indépendant.
 
-// Builder HERITAGE pas encore raccordé : bouton provisoire « bientôt
-// disponible », comme les autres CTA du site. Renseigner href pour le raccorder.
-const CTA = { label: "Créer mon avis de décès gratuit", href: BUILDER_CREATE_URL }; // Builder unique
-
 // Mobile (< 768 px) : option M2 validée PO — mêmes compositions, seules les
 // marges noires vides sont réduites (recadrage identique pour Light et Dark,
 // 1520 x 910, aucun appareil coupé). Provisoire en attendant un visuel vertical.
@@ -26,28 +21,26 @@ const MOBILE_MEDIA = "(max-width: 767.98px)";
 const DESKTOP_SIZES =
   "(min-width: 1400px) 1296px, (min-width: 1200px) 1116px, (min-width: 992px) 936px, (min-width: 768px) 696px, 100vw";
 
+// Libellés et descriptions : textes.clair / sombre, textes.imageClaire / imageSombre.
+// Les compositions contiennent du texte français : versions EN / ES à venir (16-D).
 const THEMES = [
   {
     id: "light",
-    label: "Clair",
     src: "/assets/images/heritage/avis-deces-light.png",
     mobileSrc: "/assets/images/heritage/avis-deces-light-mobile.png",
-    alt: "Présentation d’un avis de décès HERITAGE sur téléphone et ordinateur, dans une ambiance claire.",
   },
   {
     id: "dark",
-    label: "Sombre",
     src: "/assets/images/heritage/avis-deces-dark.png",
     mobileSrc: "/assets/images/heritage/avis-deces-dark-mobile.png",
-    alt: "Présentation d’un hommage HERITAGE sur téléphone et ordinateur, dans une ambiance sombre.",
   },
 ];
 
-function Composition({ theme }) {
+function Composition({ theme, alt }) {
   const {
     props: { srcSet: mobileSrcSet },
   } = getImageProps({
-    alt: theme.alt,
+    alt,
     src: theme.mobileSrc,
     width: 1520,
     height: 910,
@@ -55,7 +48,7 @@ function Composition({ theme }) {
   });
   // Les deux ambiances sont chargées d'emblée : la bascule est immédiate.
   const { props: desktopProps } = getImageProps({
-    alt: theme.alt,
+    alt,
     src: theme.src,
     width: 1672,
     height: 941,
@@ -71,10 +64,10 @@ function Composition({ theme }) {
   );
 }
 
-function CreateButton() {
+function CreateButton({ label, href }) {
   const inner = (
     <span className="icon-reverse-wrapper">
-      <span className="btn-text">{CTA.label}</span>
+      <span className="btn-text">{label}</span>
       <span className="btn-icon">
         <i className="fa-sharp fa-regular fa-arrow-right" aria-hidden="true" />
       </span>
@@ -83,28 +76,17 @@ function CreateButton() {
       </span>
     </span>
   );
-  if (CTA.href) {
-    return (
-      <a className="tmp-btn hover-icon-reverse radius-round" href={CTA.href}>
-        {inner}
-      </a>
-    );
-  }
   return (
-    <button
-      type="button"
-      className="tmp-btn hover-icon-reverse radius-round"
-      onClick={() =>
-        toast.info("La création d’hommage sera bientôt disponible.", { autoClose: 4000 })
-      }
-    >
+    <a className="tmp-btn hover-icon-reverse radius-round" href={href}>
       {inner}
-    </button>
+    </a>
   );
 }
 
-export default function HeritageFreeNotice() {
+export default function HeritageFreeNotice({ langue, textes }) {
   const [active, setActive] = useState("light");
+  const libelles = { light: textes.clair, dark: textes.sombre };
+  const descriptions = { light: textes.imageClaire, dark: textes.imageSombre };
 
   return (
     <section
@@ -114,14 +96,13 @@ export default function HeritageFreeNotice() {
       <div className="container">
         <div className="section-head mb--60">
           <div className="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
-            <span className="subtitle">Un premier hommage, gratuitement</span>
+            <span className="subtitle">{textes.intitule}</span>
           </div>
           <h2 className="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">
-            Publiez un avis de décès gratuitement.
+            {textes.titre}
           </h2>
           <p className="description section-sm tmp-scroll-trigger tmp-fade-in animation-order-3">
-            Informez vos proches et partagez un premier hommage, dans un écrin
-            élégant et personnel.
+            {textes.description}
           </p>
         </div>
 
@@ -136,7 +117,7 @@ export default function HeritageFreeNotice() {
                 key={theme.id}
                 className={`tab-pane fade ${active === theme.id ? "show active" : ""}`}
               >
-                <Composition theme={theme} />
+                <Composition theme={theme} alt={descriptions[theme.id]} />
               </div>
             ))}
           </div>
@@ -145,7 +126,7 @@ export default function HeritageFreeNotice() {
           <ul
             className={`nav nav-tabs tmp-scroll-trigger tmp-fade-in animation-order-5 ${styles.switcher}`}
             role="group"
-            aria-label="Ambiance de l’aperçu"
+            aria-label={textes.ambiance}
           >
             {THEMES.map((theme) => (
               <li key={theme.id}>
@@ -156,7 +137,7 @@ export default function HeritageFreeNotice() {
                   aria-controls="heritage-avis-apercu"
                   onClick={() => setActive(theme.id)}
                 >
-                  {theme.label}
+                  {libelles[theme.id]}
                 </button>
               </li>
             ))}
@@ -165,11 +146,9 @@ export default function HeritageFreeNotice() {
 
         {/* Parcours commercial : indépendant du sélecteur */}
         <div className={`tmp-scroll-trigger tmp-fade-in animation-order-6 ${styles.cta}`}>
-          <CreateButton />
-          <p className={styles.note}>
-            Vous pourrez ensuite prolonger votre hommage avec l’offre complète.
-          </p>
-          <p className={styles.conditions}>Sous conditions</p>
+          <CreateButton label={textes.creer} href={builderCreateUrl(langue)} />
+          <p className={styles.note}>{textes.note}</p>
+          <p className={styles.conditions}>{textes.conditions}</p>
         </div>
       </div>
     </section>

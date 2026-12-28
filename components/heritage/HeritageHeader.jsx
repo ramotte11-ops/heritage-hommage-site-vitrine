@@ -4,7 +4,9 @@ import Link from "next/link";
 import { Playfair_Display, EB_Garamond } from "next/font/google";
 import { toast } from "react-toastify";
 import HeritageLogo from "./HeritageLogo";
-import { BUILDER_OWNER_URL } from "./heritage-links";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { builderOwnerUrl } from "./heritage-links";
+import { ancre } from "@/lib/langues";
 import styles from "./HeritageHeader.module.scss";
 
 // Mêmes polices que le Hero Élise (fichiers identiques, servis une seule fois).
@@ -21,22 +23,20 @@ const textFont = EB_Garamond({
   variable: "--hh-text",
 });
 
-// Navigation progressive : aucune section HERITAGE n'existe encore.
-// Tant que href vaut null, l'entrée reste un <button> (aucun faux lien)
-// et affiche « bientôt disponible ». Renseigner href suffit à la raccorder.
-const NAV_ITEMS = [
-  { id: "decouvrir", label: "Découvrir", href: null },
-  { id: "hommages", label: "Nos hommages", href: null },
-  // Mission 013B (autorisation PO) : section « Comment ça marche » de /index-09.
-  { id: "fonctionnement", label: "Comment ça marche", href: "/#comment-ca-marche" },
-];
-const OWNER_SPACE = {
-  id: "owner-space",
-  label: "Mon espace",
-  href: BUILDER_OWNER_URL,
-};
-
-const PENDING_SECTION = "Cette section arrive bientôt.";
+// Navigation progressive : tant que href vaut null, l'entrée reste un <button>
+// (aucun faux lien) et affiche « bientôt disponible ».
+function navItems(langue, textes, lienFilm) {
+  return [
+    { id: "decouvrir", label: textes.decouvrir, href: lienFilm },
+    { id: "hommages", label: textes.hommages, href: null },
+    // Mission 013B (autorisation PO) : section « Comment ça marche ».
+    {
+      id: "fonctionnement",
+      label: textes.fonctionnement,
+      href: ancre(langue, "comment-ca-marche"),
+    },
+  ];
+}
 
 // Même seuil que le header Reeni d'origine (LayoutWrapper).
 const STICKY_OFFSET = 150;
@@ -63,7 +63,13 @@ function NavEntry({ item, className, onNavigate, pendingMessage }) {
   );
 }
 
-export default function HeritageHeader() {
+export default function HeritageHeader({ langue, textes, marque, bientot, lienFilm }) {
+  const items = navItems(langue, textes, lienFilm);
+  const ownerSpace = {
+    id: "owner-space",
+    label: textes.espace,
+    href: builderOwnerUrl(langue),
+  };
   const [sticky, setSticky] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef(null);
@@ -134,30 +140,31 @@ export default function HeritageHeader() {
       className={`${styles.header} ${sticky ? styles.isSticky : ""} ${titleFont.variable} ${textFont.variable}`}
     >
       <div className={styles.bar}>
-        <a href="#home" className={styles.brand} aria-label="HERITAGE Hommage — haut de page">
+        <a href="#home" className={styles.brand} aria-label={marque.hautDePage}>
           <HeritageLogo />
         </a>
 
-        <nav className={styles.desktopNav} aria-label="Navigation principale">
+        <nav className={styles.desktopNav} aria-label={textes.navigation}>
           <ul className={styles.navList}>
-            {NAV_ITEMS.map((item) => (
+            {items.map((item) => (
               <li key={item.id}>
                 <NavEntry
                   item={item}
                   className={styles.navLink}
-                  pendingMessage={PENDING_SECTION}
+                  pendingMessage={bientot.section}
                 />
               </li>
             ))}
           </ul>
-          <NavEntry item={OWNER_SPACE} className={styles.cta} />
+          <LanguageSwitcher langue={langue} label={textes.langues} />
+          <NavEntry item={ownerSpace} className={styles.cta} />
         </nav>
 
         <button
           ref={toggleRef}
           type="button"
           className={styles.burger}
-          aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-label={menuOpen ? textes.fermer : textes.ouvrir}
           aria-expanded={menuOpen}
           aria-controls="heritage-mobile-menu"
           onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
@@ -173,7 +180,7 @@ export default function HeritageHeader() {
         className={`${styles.mobileMenu} ${menuOpen ? styles.isOpen : ""}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Menu HERITAGE"
+        aria-label={textes.menu}
         hidden={!menuOpen}
       >
         <div className={styles.bar}>
@@ -183,33 +190,34 @@ export default function HeritageHeader() {
           <button
             type="button"
             className={styles.close}
-            aria-label="Fermer le menu"
+            aria-label={textes.fermer}
             onClick={() => closeMenu()}
           >
             <span aria-hidden="true">×</span>
           </button>
         </div>
-        <nav aria-label="Navigation principale (mobile)">
+        <nav aria-label={textes.navigationMobile}>
           <ul className={styles.mobileList}>
-            {NAV_ITEMS.map((item) => (
+            {items.map((item) => (
               <li key={item.id}>
                 <NavEntry
                   item={item}
                   className={styles.mobileLink}
                   onNavigate={() => closeMenu(false)}
-                  pendingMessage={PENDING_SECTION}
+                  pendingMessage={bientot.section}
                 />
               </li>
             ))}
             <li>
               <NavEntry
-                item={OWNER_SPACE}
+                item={ownerSpace}
                 className={styles.mobileLink}
                 onNavigate={() => closeMenu(false)}
               />
             </li>
           </ul>
         </nav>
+        <LanguageSwitcher langue={langue} label={textes.langues} mobile />
       </div>
     </header>
   );

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { INVITATION_PATH, publicMemorialLocation } from "./lib/public-memorial-routing.js";
+import { COOKIE_LANGUE, DUREE_COOKIE, redirectionDeLangue } from "./lib/language-routing.js";
 
 // Site vitrine HERITAGE — pages réellement publiées.
 //
@@ -13,9 +14,37 @@ import { INVITATION_PATH, publicMemorialLocation } from "./lib/public-memorial-r
 // celle-ci est assurée en amont par l'Edge Function Netlify
 // (netlify/edge-functions/private-access.js), avant même ce fichier.
 
-const PUBLISHED = [/^\/$/, /^\/informations\/[a-z-]+\/?$/];
+const PUBLISHED = [/^\/$/, /^\/(?:en|es)\/?$/, /^\/informations\/[a-z-]+\/?$/];
+
+// Langue du visiteur, à la racine seulement (voir lib/language-routing.js).
+// La réponse dépend du visiteur : elle n'est jamais gardée en cache.
+function versLaLangue(request) {
+  const decision = redirectionDeLangue({
+    url: request.nextUrl,
+    method: request.method,
+    cookie: request.cookies.get(COOKIE_LANGUE)?.value,
+    acceptLanguage: request.headers.get("accept-language"),
+  });
+  if (!decision) return null;
+  const response = NextResponse.redirect(decision.url, 307);
+  response.headers.set("Cache-Control", "private, no-store");
+  response.headers.set("Vary", "Accept-Language, Cookie");
+  if (decision.memoriser) {
+    response.cookies.set(COOKIE_LANGUE, decision.memoriser, {
+      path: "/",
+      maxAge: DUREE_COOKIE,
+      sameSite: "lax",
+      httpOnly: true,
+      secure: request.nextUrl.protocol === "https:",
+    });
+  }
+  return response;
+}
 
 export function middleware(request) {
+  const langue = versLaLangue(request);
+  if (langue) return langue;
+
   if (process.env.NODE_ENV !== "production") return NextResponse.next();
 
   const { pathname } = request.nextUrl;

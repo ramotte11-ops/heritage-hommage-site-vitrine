@@ -228,8 +228,10 @@ $gutter: max(20px, 5.9vw);
   }
 
   @media (max-width: 359.98px) {
-    br {
-      display: none; // à 320 px on laisse le texte couler naturellement
+    // À 320 px on laisse le texte français couler naturellement. EN et ES, plus
+    // courts, gardent leurs trois lignes : sinon la dernière touche les cheveux.
+    &:lang(fr) br {
+      display: none;
     }
   }
 }

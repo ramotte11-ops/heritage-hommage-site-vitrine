@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Playfair_Display, EB_Garamond } from "next/font/google";
 import HeritageLogo from "@/components/heritage/HeritageLogo";
 import HeritageFooter from "@/components/heritage/HeritageFooter";
+import { getTextes } from "@/data/heritage-textes";
 import {
   LEGAL_DOCUMENTS,
   LEGAL_DRAFT,
@@ -91,6 +92,7 @@ export default async function LegalPage({ params }) {
   const { slug } = await params;
   const doc = getLegalDocument(slug);
   if (!doc) notFound();
+  const textes = getTextes("fr");
 
   return (
     <div className={`${styles.page} ${titleFont.variable} ${textFont.variable}`}>
@@ -127,7 +129,12 @@ export default async function LegalPage({ params }) {
         </div>
       </main>
 
-      <HeritageFooter />
+      <HeritageFooter
+        langue="fr"
+        textes={textes.pied}
+        marque={textes.marque}
+        signature={textes.signature}
+      />
     </div>
   );
 }

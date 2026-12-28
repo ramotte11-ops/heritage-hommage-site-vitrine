@@ -1,0 +1,83 @@
+// Sélecteur de langue — même voix que la navigation du header, dans une pilule
+// sombre à filet champagne : le header passe devant la chevelure éclairée
+// d'Élise, un simple halo n'y suffisait pas à la lisibilité.
+
+$ivory: #f6f1e8;
+$champagne-light: #f1cf93;
+
+.liste {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 7px;
+  border: 1px solid rgba(220, 170, 98, 0.38);
+  border-radius: 999px;
+  background: rgba(5, 5, 5, 0.72);
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+  li + li::before {
+    content: "";
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(220, 170, 98, 0.55);
+  }
+}
+
+.lien {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 34px;
+  color: $ivory;
+  font-family: var(--hh-text), Georgia, serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: $champagne-light;
+  }
+  &[aria-current="true"] {
+    color: $champagne-light;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+  &:focus-visible {
+    outline: 2px solid $champagne-light;
+    outline-offset: 0;
+    border-radius: 4px;
+  }
+}
+
+// Menu mobile : noms complets, zones tactiles de 44 px.
+.mobile {
+  gap: 4px;
+  border: 0;
+  background: none;
+  padding: 28px calc(max(20px, 5.9vw) - 10px) 32px;
+
+  .lien {
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 17px;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lien {
+    transition: none;
+  }
+}
