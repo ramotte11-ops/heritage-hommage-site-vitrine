@@ -62,10 +62,20 @@ test("no French sentence is left untranslated in English or Spanish", () => {
 test("commercial facts are the same in the three languages", () => {
   for (const langue of LANGUES) {
     const t = getTextes(langue);
-    assert.match(t.engagement.note, /\b10\b.*\b45\b/, langue);
+    assert.match(t.engagement.note, /\b15\b.*\b45\b/, langue);
     assert.match(t.engagement.etapes[2].texte, /\b45\b/, langue);
-    assert.match(t.faq.questions[2].reponse[0], /\b45\b.*\b10\b/, langue);
-    assert.match(t.faq.questions[4].reponse[0], /\b45\b.*(cinq|five|cinco)/, langue);
+    assert.match(t.faq.questions[2].reponse[0], /\b45\b.*\b15\b/, langue);
+    assert.match(t.faq.questions[4].reponse[0], /\b45\b.*(dix ans|ten years|diez años)/, langue);
+  }
+});
+
+test("former commercial terms never come back: 10 days, five years, Premium renewal", () => {
+  const perimes =
+    /\b(10|dix|ten|diez)\s+(jours|days|días)|\b(5|cinq|five|cinco)\s+(ans|years|años)|renouvel|renew|renov|prórrog/iu;
+  for (const langue of LANGUES) {
+    for (const [cle, texte] of Object.entries(feuilles(getTextes(langue)))) {
+      assert.doesNotMatch(texte, perimes, `${langue} ${cle}`);
+    }
   }
 });
 

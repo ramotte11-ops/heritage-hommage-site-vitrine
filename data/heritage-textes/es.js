@@ -140,7 +140,7 @@ export default {
       { titre: "Comparta", texte: "Un aviso gratis durante 45 días, sujeto a condiciones." },
     ],
     commencer: "Empezar gratis",
-    note: "Publicación gratuita posible en los 10 días siguientes al primer guardado definitivo, con una duración de publicación de 45\u00a0días, sujeto a condiciones.",
+    note: "Publicación gratuita posible en los 15 días siguientes al primer guardado definitivo, con una duración de publicación de 45\u00a0días, sujeto a condiciones.",
   },
   faq: {
     intitule: "Preguntas frecuentes",
@@ -163,7 +163,7 @@ export default {
       {
         question: "¿Se puede crear un homenaje gratis?",
         reponse: [
-          "Sí. Crear y descubrir su homenaje es gratuito. En caso de fallecimiento reciente, también puede publicar gratis un aviso de defunción durante 45 días, sujeto a condiciones, en particular dentro de los 10 días siguientes al primer guardado de su borrador. El homenaje completo se ofrece por separado.",
+          "Sí. Crear y descubrir su homenaje es gratuito. En caso de fallecimiento reciente, también puede publicar gratis un aviso de defunción durante 45 días, sujeto a condiciones, en particular dentro de los 15 días siguientes al primer guardado de su borrador. El homenaje completo se ofrece por separado.",
         ],
       },
       {
@@ -175,7 +175,7 @@ export default {
       {
         question: "¿Cuánto tiempo permanece accesible un homenaje?",
         reponse: [
-          "Un aviso de defunción publicado gratis permanece accesible durante 45 días a partir de su publicación. El homenaje completo está previsto para una duración de cinco años, con posibilidad de renovación manual. No se impone ninguna suscripción automática.",
+          "Un aviso de defunción publicado gratis permanece accesible durante 45 días a partir de su publicación. El homenaje completo está previsto para una duración de diez años. No se impone ninguna suscripción automática.",
         ],
       },
     ],

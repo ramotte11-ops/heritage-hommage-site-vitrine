@@ -140,7 +140,7 @@ export default {
       { titre: "Partagez", texte: "Un avis gratuit pendant 45 jours, sous conditions." },
     ],
     commencer: "Commencer gratuitement",
-    note: "Publication gratuite possible dans les 10 jours suivant la première sauvegarde durable, pour une durée de publication de 45\u00a0jours, sous conditions.",
+    note: "Publication gratuite possible dans les 15 jours suivant la première sauvegarde durable, pour une durée de publication de 45\u00a0jours, sous conditions.",
   },
   // Textes validés PO (FAQ stratégique V1) — ne pas modifier sans validation.
   faq: {
@@ -164,7 +164,7 @@ export default {
       {
         question: "Peut-on créer un hommage gratuitement ?",
         reponse: [
-          "Oui. La création et la découverte de votre hommage sont gratuites. En cas de décès récent, vous pouvez également publier un avis de décès gratuitement pendant 45 jours, sous conditions, notamment dans les 10 jours suivant la première sauvegarde de votre brouillon. L’hommage complet est proposé séparément.",
+          "Oui. La création et la découverte de votre hommage sont gratuites. En cas de décès récent, vous pouvez également publier un avis de décès gratuitement pendant 45 jours, sous conditions, notamment dans les 15 jours suivant la première sauvegarde de votre brouillon. L’hommage complet est proposé séparément.",
         ],
       },
       {
@@ -176,7 +176,7 @@ export default {
       {
         question: "Combien de temps un hommage reste-t-il accessible ?",
         reponse: [
-          "Un avis de décès publié gratuitement reste accessible pendant 45 jours à compter de sa publication. L’hommage complet est prévu pour une durée de cinq ans, avec possibilité de renouvellement manuel. Aucun abonnement automatique n’est imposé.",
+          "Un avis de décès publié gratuitement reste accessible pendant 45 jours à compter de sa publication. L’hommage complet est prévu pour une durée de dix ans. Aucun abonnement automatique n’est imposé.",
         ],
       },
     ],

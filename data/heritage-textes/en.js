@@ -132,7 +132,7 @@ export default {
       { titre: "Share", texte: "A free notice for 45 days, subject to conditions." },
     ],
     commencer: "Start for free",
-    note: "Free publication is available within 10 days of your first permanent save, for a publication period of 45\u00a0days, subject to conditions.",
+    note: "Free publication is available within 15 days of your first permanent save, for a publication period of 45\u00a0days, subject to conditions.",
   },
   faq: {
     intitule: "Frequently asked questions",
@@ -155,7 +155,7 @@ export default {
       {
         question: "Can I create a tribute for free?",
         reponse: [
-          "Yes. Creating and previewing your tribute is free. If the death is recent, you can also publish a death notice for free for 45 days, subject to conditions, including publishing within 10 days of first saving your draft. The complete tribute is offered separately.",
+          "Yes. Creating and previewing your tribute is free. If the death is recent, you can also publish a death notice for free for 45 days, subject to conditions, including publishing within 15 days of first saving your draft. The complete tribute is offered separately.",
         ],
       },
       {
@@ -167,7 +167,7 @@ export default {
       {
         question: "How long does a tribute stay online?",
         reponse: [
-          "A death notice published for free stays online for 45 days from its publication. The complete tribute is designed to last five years and can be renewed manually. There is never an automatic subscription.",
+          "A death notice published for free stays online for 45 days from its publication. The complete tribute is designed to last ten years. There is never an automatic subscription.",
         ],
       },
     ],
