@@ -132,7 +132,7 @@ export default {
       "Aviso de defunción de HERITAGE en un teléfono y un ordenador, en un ambiente claro.",
     imageSombre: "Homenaje de HERITAGE en un teléfono y un ordenador, en un ambiente oscuro.",
     creer: "Crear mi aviso de defunción gratis",
-    note: "Después podrá ampliar su homenaje con la oferta completa.",
+    note: "Después podrá ir más lejos con el Homenaje Premium.",
     conditions: "Sujeto a condiciones",
   },
   fonctionnement: {
@@ -197,19 +197,19 @@ export default {
       {
         question: "¿Se puede crear un homenaje gratis?",
         reponse: [
-          "Sí. Crear y descubrir su homenaje es gratuito. En caso de fallecimiento reciente, también puede publicar gratis un aviso de defunción durante 45 días, sujeto a condiciones, en particular dentro de los 15 días siguientes al primer guardado de su borrador. El homenaje completo se ofrece por separado.",
+          "Sí. Crear y descubrir su homenaje es gratuito. En caso de fallecimiento reciente, también puede publicar gratis un aviso de defunción durante 45 días, sujeto a condiciones, en particular dentro de los 15 días siguientes al primer guardado de su borrador. El Homenaje Premium se ofrece por separado.",
         ],
       },
       {
         question: "¿Se pueden añadir fotos y recuerdos de familia?",
         reponse: [
-          "Sí. Las fotografías, los relatos y los pequeños detalles personales están en el corazón de HERITAGE. El aviso gratuito ya permite compartir fotos y un primer homenaje. La oferta completa permite ir más lejos en la conservación y la transmisión de los recuerdos familiares.",
+          "Sí. Las fotografías, los relatos y los pequeños detalles personales están en el corazón de HERITAGE. El aviso gratuito ya permite compartir fotos y un primer homenaje. El Homenaje Premium permite ir más lejos en la conservación y la transmisión de los recuerdos familiares.",
         ],
       },
       {
         question: "¿Cuánto tiempo permanece accesible un homenaje?",
         reponse: [
-          "Un aviso de defunción publicado gratis permanece accesible durante 45 días a partir de su publicación. El homenaje completo está previsto para una duración de diez años. No se impone ninguna suscripción automática.",
+          "Un aviso de defunción publicado gratis permanece accesible durante 45 días a partir de su publicación. El Homenaje Premium está previsto para una duración de diez años. No se impone ninguna suscripción automática.",
         ],
       },
     ],

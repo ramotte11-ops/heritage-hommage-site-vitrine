@@ -85,6 +85,15 @@
   align-items: center;
   margin-top: 56px;
   text-align: center;
+
+  // Très petits écrans : le libellé espagnol sortait du bouton.
+  @media (max-width: 359.98px) {
+    :global(.tmp-btn) {
+      padding: 0 18px;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+  }
 }
 
 .fiction {

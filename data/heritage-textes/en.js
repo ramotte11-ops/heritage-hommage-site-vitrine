@@ -127,7 +127,7 @@ export default {
     imageClaire: "A HERITAGE death notice shown on a phone and a laptop, in a light ambiance.",
     imageSombre: "A HERITAGE tribute shown on a phone and a laptop, in a dark ambiance.",
     creer: "Create my free death notice",
-    note: "You can then go further with the complete tribute.",
+    note: "You can then go further with the Premium tribute.",
     conditions: "Conditions apply",
   },
   fonctionnement: {
@@ -189,19 +189,19 @@ export default {
       {
         question: "Can I create a tribute for free?",
         reponse: [
-          "Yes. Creating and previewing your tribute is free. If the death is recent, you can also publish a death notice for free for 45 days, subject to conditions, including publishing within 15 days of first saving your draft. The complete tribute is offered separately.",
+          "Yes. Creating and previewing your tribute is free. If the death is recent, you can also publish a death notice for free for 45 days, subject to conditions, including publishing within 15 days of first saving your draft. The Premium tribute is offered separately.",
         ],
       },
       {
         question: "Can I add family photos and memories?",
         reponse: [
-          "Yes. Photographs, stories, and small personal details are at the heart of HERITAGE. The free notice already lets you share photos and a first tribute. The complete tribute lets you go further in preserving and sharing your family’s memories.",
+          "Yes. Photographs, stories, and small personal details are at the heart of HERITAGE. The free notice already lets you share photos and a first tribute. The Premium tribute lets you go further in preserving and sharing your family’s memories.",
         ],
       },
       {
         question: "How long does a tribute stay online?",
         reponse: [
-          "A death notice published for free stays online for 45 days from its publication. The complete tribute is designed to last ten years. There is never an automatic subscription.",
+          "A death notice published for free stays online for 45 days from its publication. The Premium tribute is designed to last ten years. There is never an automatic subscription.",
         ],
       },
     ],

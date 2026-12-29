@@ -87,6 +87,21 @@ test("former commercial terms never come back: 10 days, five years, Premium rene
   }
 });
 
+test("the paid tribute has one name, the one used by the Builder", () => {
+  const nom = { fr: "Hommage Premium", en: "Premium tribute", es: "Homenaje Premium" };
+  const ancien =
+    /(offre|hommage|oferta|homenaje) compl[eè]t|(complete|full) (offer|tribute)|\bpremium\b/;
+  for (const langue of LANGUES) {
+    const t = getTextes(langue);
+    for (const texte of [t.avis.note, ...[2, 3, 4].map((i) => t.faq.questions[i].reponse[0])]) {
+      assert.ok(texte.includes(nom[langue]), `${langue} ${texte}`);
+    }
+    for (const [cle, texte] of Object.entries(feuilles(t))) {
+      assert.doesNotMatch(texte, ancien, `${langue} ${cle}`);
+    }
+  }
+});
+
 test("Spanish addresses the family with usted, never tú", () => {
   const pronom = /(^|[^\p{L}])(tú|tu|tus|ti|te|contigo|puedes|quieres|tienes)(?![\p{L}])/iu;
   // Impératif familier en tête de texte (« Crea… » au lieu de « Cree… »).

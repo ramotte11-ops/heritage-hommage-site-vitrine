@@ -132,7 +132,7 @@ export default {
     imageSombre:
       "Présentation d’un hommage HERITAGE sur téléphone et ordinateur, dans une ambiance sombre.",
     creer: "Créer mon avis de décès gratuit",
-    note: "Vous pourrez ensuite prolonger votre hommage avec l’offre complète.",
+    note: "Vous pourrez ensuite aller plus loin avec l’Hommage Premium.",
     conditions: "Sous conditions",
   },
   fonctionnement: {
@@ -198,19 +198,19 @@ export default {
       {
         question: "Peut-on créer un hommage gratuitement\u00a0?",
         reponse: [
-          "Oui. La création et la découverte de votre hommage sont gratuites. En cas de décès récent, vous pouvez également publier un avis de décès gratuitement pendant 45 jours, sous conditions, notamment dans les 15 jours suivant la première sauvegarde de votre brouillon. L’hommage complet est proposé séparément.",
+          "Oui. La création et la découverte de votre hommage sont gratuites. En cas de décès récent, vous pouvez également publier un avis de décès gratuitement pendant 45 jours, sous conditions, notamment dans les 15 jours suivant la première sauvegarde de votre brouillon. L’Hommage Premium est proposé séparément.",
         ],
       },
       {
         question: "Peut-on ajouter des photos et des souvenirs de famille\u00a0?",
         reponse: [
-          "Oui. Les photographies, les récits et les petits détails personnels sont au cœur d’HERITAGE. L’avis gratuit permet déjà de partager des photos et un premier hommage. L’offre complète permet d’aller plus loin dans la conservation et le partage des souvenirs familiaux.",
+          "Oui. Les photographies, les récits et les petits détails personnels sont au cœur d’HERITAGE. L’avis gratuit permet déjà de partager des photos et un premier hommage. L’Hommage Premium permet d’aller plus loin dans la conservation et le partage des souvenirs familiaux.",
         ],
       },
       {
         question: "Combien de temps un hommage reste-t-il accessible\u00a0?",
         reponse: [
-          "Un avis de décès publié gratuitement reste accessible pendant 45 jours à compter de sa publication. L’hommage complet est prévu pour une durée de dix ans. Aucun abonnement automatique n’est imposé.",
+          "Un avis de décès publié gratuitement reste accessible pendant 45 jours à compter de sa publication. L’Hommage Premium est prévu pour une durée de dix ans. Aucun abonnement automatique n’est imposé.",
         ],
       },
     ],

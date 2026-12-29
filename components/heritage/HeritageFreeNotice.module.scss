@@ -78,6 +78,20 @@ $ink: #1c140a;
     outline: 2px solid $champagne-light;
     outline-offset: 3px;
   }
+
+  // Téléphones de 360 px et moins : le libellé tenait sur deux lignes dans un
+  // bouton prévu pour une, et « gratuit » en sortait. Même réglage que la
+  // section « L'engagement HERITAGE ».
+  @media (max-width: 399.98px) {
+    :global(.tmp-btn) {
+      height: auto;
+      min-height: 60px;
+      padding: 18px;
+      font-size: 15px;
+      line-height: 24px;
+      letter-spacing: 0;
+    }
+  }
 }
 
 .note {

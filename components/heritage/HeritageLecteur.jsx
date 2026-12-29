@@ -5,7 +5,7 @@ import styles from "./HeritageFilm.module.scss";
 // Lecteur du film, monté au clic. Aucun module de l'hébergeur : ni traceur, ni
 // cookie, ni logo étranger. Le flux HLS est lu par le navigateur lui-même chez
 // Apple, et par hls.js ailleurs (la version du Builder), téléchargé ici seulement.
-const DELAI_MS = 25_000; // sans image au bout de ce délai, on le dit au visiteur
+const DELAI_MS = 25_000; // attente (au départ ou en cours de film) avant de le dire au visiteur
 
 const lectureNative = () => "ManagedMediaSource" in window || !("MediaSource" in window);
 
@@ -46,7 +46,14 @@ export default function HeritageLecteur({ film, titre, chargement, depart, surEr
       fini = true;
       surErreur(video.currentTime || depart);
     };
-    const minuterie = setTimeout(echouer, DELAI_MS);
+    let minuterie = setTimeout(echouer, DELAI_MS);
+    // Réseau perdu en cours de film : sans cela, l'image se fige sans un mot
+    // (hors ligne, hls.js réessaie sans fin et ne signale aucune erreur).
+    const patiente = () => {
+      clearTimeout(minuterie);
+      minuterie = setTimeout(echouer, DELAI_MS);
+      setPret(false);
+    };
     const demarre = () => {
       clearTimeout(minuterie);
       setPret(true);
@@ -54,7 +61,9 @@ export default function HeritageLecteur({ film, titre, chargement, depart, surEr
     // Lecture automatique refusée par le navigateur : ses commandes restent là.
     const lire = () => video.play().catch((e) => e.name === "NotAllowedError" && demarre());
 
-    video.addEventListener("loadeddata", demarre);
+    const reprise = ["loadeddata", "canplay", "playing"];
+    reprise.forEach((e) => video.addEventListener(e, demarre));
+    video.addEventListener("waiting", patiente);
     video.addEventListener("error", echouer);
     video.focus({ preventScroll: true });
     if (film.type === "fichier" || lectureNative()) {
@@ -74,7 +83,8 @@ export default function HeritageLecteur({ film, titre, chargement, depart, surEr
     return () => {
       fini = true;
       clearTimeout(minuterie);
-      video.removeEventListener("loadeddata", demarre);
+      reprise.forEach((e) => video.removeEventListener(e, demarre));
+      video.removeEventListener("waiting", patiente);
       video.removeEventListener("error", echouer);
       hls?.destroy();
       video.removeAttribute("src");
