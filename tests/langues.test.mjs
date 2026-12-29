@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import privateAccess from "../netlify/edge-functions/private-access.js";
 import { createSessionCookie } from "../netlify/lib/private-session.js";
-import { FILMS, lireSource } from "../data/heritage-films.js";
+import { readFileSync } from "node:fs";
+import { FILMS, PIANO, lireSource } from "../data/heritage-films.js";
 import { LEGAL_DOCUMENTS } from "../data/heritage-legal.js";
 import { LEGAL_SLUGS } from "../data/heritage-legal-slugs.js";
 import { getTextes } from "../data/heritage-textes/index.js";
@@ -205,6 +206,20 @@ test("legal links match the documents, with the same French labels", () => {
   }
 });
 
+test("the film credits are ready in every language, and nothing is loaded before the click", () => {
+  assert.match(PIANO.credit, /Salamander Grand Piano, Alexander Holm/);
+  assert.equal(PIANO.licence, "CC BY 3.0");
+  for (const langue of LANGUES) {
+    const { film, univers } = getTextes(langue);
+    assert.match(film.creditImages, /\b(IA|AI)\b/, langue);
+    assert.match(univers.fiction, /\b(IA|AI)\b/, langue);
+  }
+  const code = (nom) =>
+    readFileSync(new URL(`../components/heritage/${nom}.jsx`, import.meta.url), "utf8");
+  assert.match(code("HeritageLecteur"), /await import\("hls\.js"\)/);
+  assert.doesNotMatch(code("HeritageLecteur") + code("HeritageFilm"), /from "hls\.js"|<iframe|preconnect/);
+});
+
 test("films stay hidden until their address is configured", () => {
   assert.deepEqual(Object.keys(FILMS), LANGUES);
   for (const langue of LANGUES) {
@@ -214,7 +229,10 @@ test("films stay hidden until their address is configured", () => {
 });
 
 test("only a Mux identifier or an MP4 file is accepted as a film", () => {
-  assert.deepEqual(lireSource(" mux:AbCdEf0123456789 "), { type: "mux", id: "AbCdEf0123456789" });
+  assert.deepEqual(lireSource(" mux:AbCdEf0123456789 "), {
+    type: "flux",
+    src: "https://stream.mux.com/AbCdEf0123456789.m3u8",
+  });
   for (const src of ["/film-prive/heritage-film-fr.mp4", "https://films.example/fr.mp4"]) {
     assert.deepEqual(lireSource(src), { type: "fichier", src });
   }

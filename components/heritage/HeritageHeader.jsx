@@ -28,7 +28,7 @@ const textFont = EB_Garamond({
 function navItems(langue, textes, lienFilm) {
   return [
     { id: "decouvrir", label: textes.decouvrir, href: lienFilm },
-    { id: "hommages", label: textes.hommages, href: CHEMINS_UNIVERS[langue] },
+    { id: "univers", label: textes.univers, href: CHEMINS_UNIVERS[langue] },
     // Mission 013B (autorisation PO) : section « Comment ça marche ».
     {
       id: "fonctionnement",

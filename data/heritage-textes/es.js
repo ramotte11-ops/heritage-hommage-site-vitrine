@@ -24,7 +24,7 @@ export default {
     fermer: "Cerrar el menú",
     langues: "Idioma del sitio",
     decouvrir: "Descubrir",
-    hommages: "Nuestros homenajes",
+    univers: "Nuestros universos",
     fonctionnement: "Cómo funciona",
     espace: "Mi espacio",
   },
@@ -48,6 +48,11 @@ export default {
     duree: "1 min y 14 s",
     description:
       "Película de presentación en imágenes y música, sin voz: una familia reúne sus recuerdos y crea un homenaje con HERITAGE.",
+    creditMusique: "Música original. Piano:",
+    creditImages: "Personajes e imágenes creados con ayuda de la IA.",
+    chargement: "La película se está cargando…",
+    erreur: "La película no se puede reproducir en este momento. Compruebe su conexión e inténtelo de nuevo.",
+    reessayer: "Intentar de nuevo",
   },
   essence: {
     intitule: "Nuestra esencia",
@@ -96,7 +101,8 @@ export default {
     description:
       "Seis universos artísticos para acompañar a cada familia, con respeto por sus tradiciones y su sensibilidad.",
     explorer: "Explorar nuestros universos",
-    fiction: "Imágenes creadas con HERITAGE. Las personas y los mensajes son ficticios.",
+    fiction:
+      "Vistas previas realizadas con HERITAGE. Las personas y los mensajes son ficticios; las fotografías se han creado con ayuda de la IA.",
     noms: {
       universel: "Esencia",
       musulman: "Musulmán",
@@ -168,7 +174,7 @@ export default {
       { titre: "Comparta", texte: "Un aviso gratis durante 45 días, sujeto a condiciones." },
     ],
     commencer: "Empezar gratis",
-    note: "Publicación gratuita posible en los 15 días siguientes al primer guardado definitivo, con una duración de publicación de 45\u00a0días, sujeto a condiciones.",
+    note: "Publicación gratuita posible en los 15 días siguientes al primer guardado de su borrador, con una duración de publicación de 45\u00a0días, sujeto a condiciones.",
   },
   faq: {
     intitule: "Preguntas frecuentes",

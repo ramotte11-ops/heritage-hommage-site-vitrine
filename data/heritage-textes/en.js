@@ -24,7 +24,7 @@ export default {
     fermer: "Close menu",
     langues: "Site language",
     decouvrir: "Discover",
-    hommages: "Our tributes",
+    univers: "Our universes",
     fonctionnement: "How it works",
     espace: "My space",
   },
@@ -48,6 +48,11 @@ export default {
     duree: "1:14 min",
     description:
       "A short film told in images and music, with no voice-over: a family gathers its memories and creates a tribute with HERITAGE.",
+    creditMusique: "Original music. Piano:",
+    creditImages: "Characters and images created with the help of AI.",
+    chargement: "The film is loading…",
+    erreur: "The film cannot be played right now. Please check your connection, then try again.",
+    reessayer: "Try again",
   },
   essence: {
     intitule: "Our essence",
@@ -92,7 +97,8 @@ export default {
     description:
       "Six artistic universes to accompany every family, with respect for its traditions and its sensibility.",
     explorer: "Explore our universes",
-    fiction: "Previews made with HERITAGE. The people and messages are fictional.",
+    fiction:
+      "Previews made with HERITAGE. The people and messages are fictional; the photographs were created with the help of AI.",
     noms: {
       universel: "Essence",
       musulman: "Muslim",
@@ -121,7 +127,7 @@ export default {
     imageClaire: "A HERITAGE death notice shown on a phone and a laptop, in a light ambiance.",
     imageSombre: "A HERITAGE tribute shown on a phone and a laptop, in a dark ambiance.",
     creer: "Create my free death notice",
-    note: "You can then take your tribute further with the complete offer.",
+    note: "You can then go further with the complete tribute.",
     conditions: "Conditions apply",
   },
   fonctionnement: {
@@ -132,7 +138,7 @@ export default {
     etapes: [
       {
         titre: "Start simply",
-        texte: "Let yourself be guided from the very first steps. Nothing to install, nothing to master.",
+        texte: "We guide you from the very first steps. Nothing to install, nothing to master.",
       },
       {
         titre: "Tell the story at your own pace",
@@ -145,7 +151,7 @@ export default {
       {
         titre: "Publish and share",
         texte:
-          "Choose the publication that suits your tribute and share it with those who matter.",
+          "Choose how to publish your tribute, then share it with those who matter.",
       },
     ],
   },
@@ -160,7 +166,7 @@ export default {
       { titre: "Share", texte: "A free notice for 45 days, subject to conditions." },
     ],
     commencer: "Start for free",
-    note: "Free publication is available within 15 days of your first permanent save, for a publication period of 45\u00a0days, subject to conditions.",
+    note: "Free publication is available within 15 days of first saving your draft, for a publication period of 45\u00a0days, subject to conditions.",
   },
   faq: {
     intitule: "Frequently asked questions",
@@ -189,7 +195,7 @@ export default {
       {
         question: "Can I add family photos and memories?",
         reponse: [
-          "Yes. Photographs, stories, and small personal details are at the heart of HERITAGE. The free notice already lets you share photos and a first tribute. The complete offer lets you go further in preserving and sharing your family’s memories.",
+          "Yes. Photographs, stories, and small personal details are at the heart of HERITAGE. The free notice already lets you share photos and a first tribute. The complete tribute lets you go further in preserving and sharing your family’s memories.",
         ],
       },
       {

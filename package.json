@@ -16,6 +16,7 @@
     "@tsparticles/slim": "^3.8.1",
     "bootstrap": "^5.0.2",
     "gsap": "^3.12.7",
+    "hls.js": "1.7.4",
     "next": "15.5.29",
     "odometer": "^0.4.8",
     "react": "19.1.2",

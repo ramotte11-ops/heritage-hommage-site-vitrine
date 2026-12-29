@@ -1,6 +1,8 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import Image from "next/image";
+import { PIANO } from "@/data/heritage-films";
+import HeritageLecteur from "./HeritageLecteur";
 import { policesHeritage } from "./polices";
 import styles from "./HeritageFilm.module.scss";
 
@@ -9,38 +11,15 @@ import styles from "./HeritageFilm.module.scss";
 // visiteur. Films par langue : data/heritage-films.js.
 const FILM_ID = "film";
 
-function Lecteur({ film, titre }) {
-  const ref = useRef(null);
-  useEffect(() => ref.current?.focus(), []);
-  if (film.type === "mux") {
-    const params = new URLSearchParams({ autoplay: "true", "video-title": titre });
-    return (
-      <iframe
-        ref={ref}
-        className={styles.media}
-        src={`https://player.mux.com/${encodeURIComponent(film.id)}?${params}`}
-        title={titre}
-        allow="autoplay; fullscreen; picture-in-picture"
-        allowFullScreen
-      />
-    );
-  }
-  return (
-    <video
-      ref={ref}
-      className={styles.media}
-      src={film.src}
-      poster={film.affiche}
-      aria-label={titre}
-      controls
-      autoPlay
-      playsInline
-    />
-  );
-}
-
 export default function HeritageFilm({ film, textes }) {
-  const [lecture, setLecture] = useState(false);
+  const [etat, setEtat] = useState("affiche"); // affiche | lecture | erreur
+  const [depart, setDepart] = useState(0);
+  const lire = () => setEtat("lecture");
+  // Après une erreur, « Réessayer » reprend là où le film s'est arrêté.
+  const surErreur = useCallback((seconde) => {
+    setDepart(Math.floor(seconde));
+    setEtat("erreur");
+  }, []);
   return (
     <section
       className={`tmp-section-gapTop ${styles.film} ${policesHeritage}`}
@@ -60,13 +39,28 @@ export default function HeritageFilm({ film, textes }) {
           </h2>
         </div>
         <div className={styles.cadre}>
-          {lecture ? (
-            <Lecteur film={film} titre={textes.lire} />
-          ) : (
+          {etat === "lecture" && (
+            <HeritageLecteur
+              film={film}
+              titre={textes.lire}
+              chargement={textes.chargement}
+              depart={depart}
+              surErreur={surErreur}
+            />
+          )}
+          {etat === "erreur" && (
+            <div className={styles.erreur}>
+              <p role="alert">{textes.erreur}</p>
+              <button type="button" onClick={lire} autoFocus>
+                {textes.reessayer}
+              </button>
+            </div>
+          )}
+          {etat === "affiche" && (
             <button
               type="button"
               className={styles.lire}
-              onClick={() => setLecture(true)}
+              onClick={lire}
               aria-describedby="film-description"
             >
               <Image
@@ -85,6 +79,13 @@ export default function HeritageFilm({ film, textes }) {
         </div>
         <p id="film-description" className={styles.description}>
           {textes.description}
+        </p>
+        <p className={styles.credits}>
+          {textes.creditMusique} {PIANO.credit} (
+          <a href={PIANO.adresse} target="_blank" rel="noopener noreferrer license">
+            {PIANO.licence}
+          </a>
+          ). <span>{textes.creditImages}</span>
         </p>
       </div>
     </section>

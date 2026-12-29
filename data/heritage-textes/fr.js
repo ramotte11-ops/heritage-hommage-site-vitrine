@@ -3,7 +3,7 @@ export default {
   seo: {
     titre: "HERITAGE Hommage — Une vie mérite d’être racontée",
     description:
-      "Créez un hommage numérique pour transmettre la mémoire d’un proche : récit de vie, photographies et souvenirs. Commencez gratuitement, à votre rythme.",
+      "Créez un hommage numérique pour transmettre la mémoire d’un proche\u00a0: récit de vie, photographies et souvenirs. Commencez gratuitement, à votre rythme.",
     imagePartage: "Élise, le regard levé, dans une lumière champagne",
   },
   marque: {
@@ -23,7 +23,7 @@ export default {
     fermer: "Fermer le menu",
     langues: "Langue du site",
     decouvrir: "Découvrir",
-    hommages: "Nos hommages",
+    univers: "Nos univers",
     fonctionnement: "Comment ça marche",
     espace: "Mon espace",
   },
@@ -46,7 +46,12 @@ export default {
     lire: "Regarder le film HERITAGE",
     duree: "1 min 14 s",
     description:
-      "Film de présentation en images et en musique, sans voix : une famille rassemble ses souvenirs et crée un hommage avec HERITAGE.",
+      "Film de présentation en images et en musique, sans voix\u00a0: une famille rassemble ses souvenirs et crée un hommage avec HERITAGE.",
+    creditMusique: "Musique originale. Piano\u00a0:",
+    creditImages: "Personnages et images créés avec l’aide de l’IA.",
+    chargement: "Le film se prépare…",
+    erreur: "Le film ne peut pas être lu pour le moment. Vérifiez votre connexion, puis réessayez.",
+    reessayer: "Réessayer",
   },
   essence: {
     intitule: "Notre essence",
@@ -95,7 +100,8 @@ export default {
     description:
       "Six univers artistiques pour accompagner chaque famille, dans le respect de ses traditions et de sa sensibilité.",
     explorer: "Explorer nos univers",
-    fiction: "Aperçus réalisés avec HERITAGE. Les personnes et les messages sont fictifs.",
+    fiction:
+      "Aperçus réalisés avec HERITAGE. Les personnes et les messages sont fictifs\u00a0; les photographies ont été créées avec l’aide de l’IA.",
     noms: {
       universel: "Essence",
       musulman: "Musulman",
@@ -176,7 +182,7 @@ export default {
     titre: "Vos questions, nos réponses.",
     questions: [
       {
-        question: "Qu’est-ce qu’un hommage numérique ?",
+        question: "Qu’est-ce qu’un hommage numérique\u00a0?",
         reponse: [
           "Un hommage numérique est un espace en ligne dédié à la mémoire d’un proche disparu. Il rassemble son histoire, ses photographies et ses souvenirs dans une présentation élégante, à partager avec la famille et les amis.",
           "Les proches peuvent également participer en laissant des messages de condoléances, en partageant des souvenirs ou des photographies, ou en déposant une attention symbolique, comme une bougie, un lys ou un cœur.",
@@ -184,25 +190,25 @@ export default {
         ],
       },
       {
-        question: "Comment créer un hommage en ligne pour un proche ?",
+        question: "Comment créer un hommage en ligne pour un proche\u00a0?",
         reponse: [
           "Avec HERITAGE, vous commencez simplement, sans créer de compte au départ. Vous ajoutez les informations, les textes et les photographies de votre choix, à votre rythme. Vous découvrez le résultat avant de choisir comment publier votre hommage.",
         ],
       },
       {
-        question: "Peut-on créer un hommage gratuitement ?",
+        question: "Peut-on créer un hommage gratuitement\u00a0?",
         reponse: [
           "Oui. La création et la découverte de votre hommage sont gratuites. En cas de décès récent, vous pouvez également publier un avis de décès gratuitement pendant 45 jours, sous conditions, notamment dans les 15 jours suivant la première sauvegarde de votre brouillon. L’hommage complet est proposé séparément.",
         ],
       },
       {
-        question: "Peut-on ajouter des photos et des souvenirs de famille ?",
+        question: "Peut-on ajouter des photos et des souvenirs de famille\u00a0?",
         reponse: [
           "Oui. Les photographies, les récits et les petits détails personnels sont au cœur d’HERITAGE. L’avis gratuit permet déjà de partager des photos et un premier hommage. L’offre complète permet d’aller plus loin dans la conservation et le partage des souvenirs familiaux.",
         ],
       },
       {
-        question: "Combien de temps un hommage reste-t-il accessible ?",
+        question: "Combien de temps un hommage reste-t-il accessible\u00a0?",
         reponse: [
           "Un avis de décès publié gratuitement reste accessible pendant 45 jours à compter de sa publication. L’hommage complet est prévu pour une durée de dix ans. Aucun abonnement automatique n’est imposé.",
         ],
@@ -213,7 +219,7 @@ export default {
     seo: {
       titre: "Nos univers — HERITAGE Hommage",
       description:
-        "Découvrez les six univers artistiques d’HERITAGE, dans les collections Intemporel et Épure : portraits, récits de vie, traditions et souvenirs de famille.",
+        "Découvrez les six univers artistiques d’HERITAGE, dans les collections Intemporel et Épure\u00a0: portraits, récits de vie, traditions et souvenirs de famille.",
     },
     intitule: "La galerie",
     titre: "Un univers pour chaque histoire.",
@@ -239,7 +245,7 @@ export default {
     fermer: "Fermer",
     precedent: "Aperçu précédent",
     suivant: "Aperçu suivant",
-    invitationTitre: "Et si nous racontions son histoire ?",
+    invitationTitre: "Et si nous racontions son histoire\u00a0?",
     invitation: "Commencez gratuitement, sans compte au départ. Votre univers se choisit librement.",
     creer: "Créer mon hommage",
     accueil: "Revenir à l’accueil",
