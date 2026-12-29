@@ -1,45 +1,17 @@
 "use client";
 import Link from "next/link";
 import { getImageProps } from "next/image";
-import { Playfair_Display, EB_Garamond } from "next/font/google";
 import { toast } from "react-toastify";
+import { policesHeritage } from "./polices";
 import styles from "./HeroElise.module.scss";
-import { BUILDER_CREATE_URL } from "./heritage-links";
-
-// Polices auto-hébergées par Next (aucune requête vers Google côté visiteur).
-const titleFont = Playfair_Display({
-  subsets: ["latin"],
-  style: ["normal", "italic"], // police variable : toutes les graisses incluses
-  display: "swap",
-  variable: "--hero-elise-title",
-});
-const textFont = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--hero-elise-text",
-});
-
-// Destinations des boutons. Tant qu'une valeur est null, le bouton reste un
-// <button> sans lien et affiche un message « bientôt disponible ».
-// Mission site vitrine : « Créer un hommage » ouvre le Builder existant.
-const DESTINATIONS = {
-  create: BUILDER_CREATE_URL,
-  discover: null, // ex. page de présentation HERITAGE
-};
-
-const PENDING_MESSAGES = {
-  create: "La création d’hommage sera bientôt disponible.",
-  discover: "La présentation d’HERITAGE arrive bientôt.",
-};
+import { builderCreateUrl } from "./heritage-links";
 
 // Même point de bascule que les styles (HeroElise.module.scss, $mobile).
 const MOBILE_MEDIA = "(max-width: 991.98px)";
-const ALT =
-  "Élise, femme aux cheveux gris éclairés d’une lumière champagne, le regard levé, sur fond noir";
 
-function HeroAction({ kind, className, children }) {
-  const href = DESTINATIONS[kind];
+// Tant que href vaut null, le bouton reste un <button> sans lien et affiche un
+// message « bientôt disponible ».
+function HeroAction({ href, pending, className, children }) {
   if (href) {
     return (
       <Link href={href} className={className}>
@@ -51,18 +23,18 @@ function HeroAction({ kind, className, children }) {
     <button
       type="button"
       className={className}
-      onClick={() => toast.info(PENDING_MESSAGES[kind], { autoClose: 4000 })}
+      onClick={() => toast.info(pending, { autoClose: 4000 })}
     >
       {children}
     </button>
   );
 }
 
-export default function HeroElise() {
+export default function HeroElise({ langue, textes, bientot, lienFilm }) {
   const {
     props: { srcSet: mobileSrcSet },
   } = getImageProps({
-    alt: ALT,
+    alt: textes.image,
     src: "/assets/images/heritage/hero-elise-mobile.png",
     width: 941,
     height: 1672,
@@ -70,7 +42,7 @@ export default function HeroElise() {
     sizes: "(max-width: 575.98px) 100vw, 640px",
   });
   const { props: desktopProps } = getImageProps({
-    alt: ALT,
+    alt: textes.image,
     src: "/assets/images/heritage/hero-elise-desktop.png",
     width: 1672,
     height: 941,
@@ -82,7 +54,7 @@ export default function HeroElise() {
   return (
     <section
       id="home"
-      className={`${styles.hero} ${titleFont.variable} ${textFont.variable}`}
+      className={`${styles.hero} ${policesHeritage}`}
     >
       <div className={styles.media}>
         <picture>
@@ -105,30 +77,34 @@ export default function HeroElise() {
           <h1
             className={`${styles.title} tmp-scroll-trigger tmp-fade-in animation-order-2`}
           >
-            Une vie mérite <br />
-            d’être <em className={styles.accent}>racontée.</em>
+            {textes.titre.ligne1} <br />
+            {textes.titre.ligne2} <em className={styles.accent}>{textes.titre.accent}</em>
           </h1>
           <p
             className={`${styles.lead} tmp-scroll-trigger tmp-fade-in animation-order-3`}
           >
-            Des souvenirs, des voix, des instants précieux. <br />
-            Un hommage unique à transmettre, <br />
-            pour aujourd’hui et pour demain.
+            {textes.introduction[0]} <br />
+            {textes.introduction[1]} <br />
+            {textes.introduction[2]}
           </p>
           <div
             className={`${styles.actions} tmp-scroll-trigger tmp-fade-in animation-order-4`}
           >
-            <HeroAction kind="create" className={styles.btnPrimary}>
-              Créer un hommage
+            <HeroAction href={builderCreateUrl(langue)} className={styles.btnPrimary}>
+              {textes.creer}
               <span className={styles.arrow} aria-hidden="true">
                 →
               </span>
             </HeroAction>
-            <HeroAction kind="discover" className={styles.btnSecondary}>
-              Découvrir HERITAGE
+            <HeroAction
+              href={lienFilm}
+              pending={bientot.presentation}
+              className={styles.btnSecondary}
+            >
+              {textes.decouvrir}
             </HeroAction>
             {/* Mention validée PO — desktop et mobile. */}
-            <p className={styles.ctaNote}>Commencez gratuitement, à votre rythme.</p>
+            <p className={styles.ctaNote}>{textes.mention}</p>
           </div>
           <svg
             className={`${styles.flourish} tmp-scroll-trigger tmp-fade-in animation-order-5`}

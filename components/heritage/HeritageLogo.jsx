@@ -40,7 +40,7 @@ export default function HeritageLogo() {
   return (
     <span className={styles.logo}>
       <HeritageSprig />
-      <span className={styles.logoName}>HERITAGE</span>
+      <span className={styles.logoName}>HERITAGE</span>{" "}
       <span className={styles.logoSub}>HOMMAGE</span>
     </span>
   );

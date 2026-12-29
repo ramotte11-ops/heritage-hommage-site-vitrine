@@ -1,0 +1,111 @@
+@use "./galerie-art" as art;
+
+// Section « À chaque vie, ses traditions. » — un mur de galerie d'art.
+.univers {
+  --color-primary: #{art.$champagne};
+  --color-primary-alt: rgba(220, 170, 98, 0.85);
+
+  overflow: clip; // la lumière ne crée jamais de défilement horizontal
+}
+
+.mur {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  li {
+    @include art.lumiere;
+    margin: 0;
+  }
+}
+
+.tableau {
+  display: block;
+  color: art.$ivoire;
+
+  &:focus-visible {
+    outline: 2px solid art.$champagne-light;
+    outline-offset: 8px;
+  }
+}
+
+.cadre {
+  @include art.cadre(9px);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+
+  .tableau:hover & {
+    border-color: rgba(241, 207, 147, 0.95);
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.7),
+      0 28px 50px -22px rgba(0, 0, 0, 0.95),
+      0 0 80px -22px rgba(241, 207, 147, 0.55);
+  }
+}
+
+.cartel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 18px;
+  text-align: center;
+}
+
+.nom {
+  font-family: var(--hh-title), Georgia, serif;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.collection {
+  margin-top: 2px;
+  color: art.$champagne-soft;
+  font-family: var(--hh-text), Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.suite {
+  @include art.bouton-champagne;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 56px;
+  text-align: center;
+
+  // Très petits écrans : le libellé espagnol sortait du bouton.
+  @media (max-width: 359.98px) {
+    :global(.tmp-btn) {
+      padding: 0 18px;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+  }
+}
+
+.fiction {
+  margin: 18px 0 0;
+  color: var(--color-gray);
+  font-family: var(--font-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cadre {
+    transition: none;
+  }
+}

@@ -11,25 +11,7 @@ import styles from "./HeritageMemories.module.scss";
 // disque anthracite et cercles champagne recréés aux repères de l'image Reeni,
 // même format (1134 x 1176) que l'image d'origine.
 
-const MEMORIES = [
-  {
-    title: "Raconter son histoire",
-    description:
-      "Les moments marquants, les rencontres et les petits détails qui ont rendu cette vie unique.",
-  },
-  {
-    title: "Retrouver les instants précieux",
-    description:
-      "Des photographies pour retrouver un sourire, un lieu, un instant et les émotions qui l’accompagnent.",
-  },
-  {
-    title: "Faire vivre les souvenirs ensemble",
-    description:
-      "Les mots de la famille et des amis viennent enrichir l’hommage de leurs propres souvenirs.",
-  },
-];
-
-export default function HeritageMemories() {
+export default function HeritageMemories({ textes }) {
   return (
     <section
       className={`latest-service-area tmp-section-gapTop ${styles.memories}`}
@@ -38,38 +20,36 @@ export default function HeritageMemories() {
       <div className="container">
         <div className="section-head mb--50">
           <div className="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
-            <span className="subtitle">Au cœur de chaque hommage</span>
+            <span className="subtitle">{textes.intitule}</span>
           </div>
           <h2 className="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2">
-            Une vie, mille souvenirs.
+            {textes.titre}
           </h2>
           <p className="description section-sm tmp-scroll-trigger tmp-fade-in animation-order-3">
-            Une histoire ne se résume pas à quelques dates. Elle se raconte à
-            travers les souvenirs, les images et les mots de ceux qui ont partagé
-            cette vie.
+            {textes.description}
           </p>
         </div>
         <div className="row">
           <div className="col-lg-6">
-            {MEMORIES.map((item, index) => (
+            {textes.cartes.map((item, index) => (
               <div
-                key={item.title}
+                key={item.titre}
                 className={`service-card-v2 tmponhover tmp-scroll-trigger tmp-fade-in animation-order-${
                   index + 1
                 }`}
               >
                 <h3 className="service-card-num">
                   <span>{`0${index + 1}.`}</span>
-                  {item.title}
+                  {item.titre}
                 </h3>
-                <p className="service-para">{item.description}</p>
+                <p className="service-para">{item.texte}</p>
               </div>
             ))}
           </div>
           <div className="col-lg-6">
             <div className="service-card-user-image">
               <Image
-                alt="Album de famille ancien ouvert sur des photographies de moments partagés"
+                alt={textes.image}
                 src="/assets/images/heritage/album-memoires-v2.png"
                 width={1134}
                 height={1176}

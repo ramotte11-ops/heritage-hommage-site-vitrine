@@ -1,0 +1,226 @@
+// Film de découverte — cadre sobre, filet champagne, aucun décor ajouté.
+
+$champagne: #dcaa62;
+$champagne-light: #f1cf93;
+
+.film {
+  --color-primary: #{$champagne};
+
+  @media (max-width: 991.98px) {
+    scroll-margin-top: 24px;
+  }
+}
+
+.cadre {
+  position: relative;
+  max-width: 1080px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(220, 170, 98, 0.45);
+  border-radius: 20px;
+  background: #000;
+  box-shadow: 0 0 90px -30px rgba(241, 207, 147, 0.4);
+
+  @media (max-width: 575.98px) {
+    border-radius: 14px;
+  }
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.lire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $champagne-light;
+    outline-offset: -6px;
+    border-radius: 20px;
+  }
+}
+
+.icone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 76px;
+  height: 76px;
+  border: 1px solid $champagne-light;
+  border-radius: 50%;
+  background: rgba(5, 5, 5, 0.62);
+  transform: translate(-50%, -50%);
+  transition: background-color 0.3s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    border-block: 12px solid transparent;
+    border-left: 19px solid $champagne-light;
+    transform: translate(-50%, -50%);
+  }
+  .lire:hover & {
+    background: rgba(5, 5, 5, 0.85);
+  }
+}
+
+// Durée du film, en bas à droite de l'affiche.
+.duree {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  padding: 7px 14px;
+  border: 1px solid rgba(220, 170, 98, 0.5);
+  border-radius: 999px;
+  background: rgba(5, 5, 5, 0.72);
+  color: #f6f1e8;
+  font-family: var(--hh-text), Georgia, serif;
+  font-size: 16px;
+  line-height: 1.2;
+
+  @media (max-width: 575.98px) {
+    right: 10px;
+    bottom: 10px;
+    padding: 5px 11px;
+    font-size: 14px;
+  }
+}
+
+.description {
+  max-width: 720px;
+  margin: 24px auto 0;
+  color: var(--color-gray);
+  font-family: var(--font-secondary);
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+// Crédits : discrets, sous le film, jamais dans l'image.
+.credits {
+  max-width: 720px;
+  margin: 12px auto 0;
+  color: var(--color-gray);
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+  text-wrap: balance;
+
+  span {
+    display: block;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(220, 170, 98, 0.6);
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: $champagne-light;
+    }
+    &:focus-visible {
+      outline: 2px solid $champagne-light;
+      outline-offset: 2px;
+    }
+  }
+}
+
+// Préparation du film : un mot en haut de l'affiche, le temps de la première image.
+.attente {
+  position: absolute;
+  top: clamp(10px, 4%, 24px);
+  left: 50%;
+  margin: 0;
+  padding: 9px 20px;
+  border: 1px solid rgba(220, 170, 98, 0.5);
+  border-radius: 999px;
+  background: rgba(5, 5, 5, 0.78);
+  color: #f6f1e8;
+  font-family: var(--hh-text), Georgia, serif;
+  font-size: 17px;
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.invisible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.erreur {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 16px 24px;
+  background: radial-gradient(circle at 50% 40%, #17110a, #050403 75%);
+  text-align: center;
+
+  p {
+    max-width: 520px;
+    margin: 0;
+    color: #f6f1e8;
+    font-family: var(--hh-text), Georgia, serif;
+    font-size: 20px;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  button {
+    width: auto;
+    min-height: 44px;
+    padding: 0 26px;
+    border: 1px solid $champagne-light;
+    border-radius: 999px;
+    background: none;
+    color: $champagne-light;
+    font-family: var(--hh-title), Georgia, serif;
+    font-size: 16px;
+
+    &:hover {
+      background: rgba(220, 170, 98, 0.14);
+    }
+    &:focus-visible {
+      outline: 2px solid $champagne-light;
+      outline-offset: 3px;
+    }
+  }
+  @media (max-width: 575.98px) {
+    gap: 12px;
+
+    p {
+      font-size: 16px;
+      line-height: 1.35;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icone {
+    transition: none;
+  }
+}

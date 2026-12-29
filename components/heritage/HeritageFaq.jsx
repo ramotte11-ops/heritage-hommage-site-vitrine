@@ -14,55 +14,22 @@ import styles from "./HeritageFaq.module.scss";
 // Chaque question est un vrai <button> (clavier, aria-expanded) ; les réponses
 // sont présentes dans le HTML dès le rendu serveur (aucun chargement au clic).
 
-// Textes validés PO (FAQ stratégique V1) — ne pas modifier sans validation.
-const FAQ = [
-  {
-    question: "Qu’est-ce qu’un hommage numérique ?",
-    answer: [
-      "Un hommage numérique est un espace en ligne dédié à la mémoire d’un proche disparu. Il rassemble son histoire, ses photographies et ses souvenirs dans une présentation élégante, à partager avec la famille et les amis.",
-      "Les proches peuvent également participer en laissant des messages de condoléances, en partageant des souvenirs ou des photographies, ou en déposant une attention symbolique, comme une bougie, un lys ou un cœur.",
-      "Ces possibilités dépendent des fonctionnalités de l’hommage et des autorisations définies par la famille.",
-    ],
-  },
-  {
-    question: "Comment créer un hommage en ligne pour un proche ?",
-    answer: [
-      "Avec HERITAGE, vous commencez simplement, sans créer de compte au départ. Vous ajoutez les informations, les textes et les photographies de votre choix, à votre rythme. Vous découvrez le résultat avant de choisir comment publier votre hommage.",
-    ],
-  },
-  {
-    question: "Peut-on créer un hommage gratuitement ?",
-    answer: [
-      "Oui. La création et la découverte de votre hommage sont gratuites. En cas de décès récent, vous pouvez également publier un avis de décès gratuitement pendant 45 jours, sous conditions, notamment dans les 10 jours suivant la première sauvegarde de votre brouillon. L’hommage complet est proposé séparément.",
-    ],
-  },
-  {
-    question: "Peut-on ajouter des photos et des souvenirs de famille ?",
-    answer: [
-      "Oui. Les photographies, les récits et les petits détails personnels sont au cœur d’HERITAGE. L’avis gratuit permet déjà de partager des photos et un premier hommage. L’offre complète permet d’aller plus loin dans la conservation et le partage des souvenirs familiaux.",
-    ],
-  },
-  {
-    question: "Combien de temps un hommage reste-t-il accessible ?",
-    answer: [
-      "Un avis de décès publié gratuitement reste accessible pendant 45 jours à compter de sa publication. L’hommage complet est prévu pour une durée de cinq ans, avec possibilité de renouvellement manuel. Aucun abonnement automatique n’est imposé.",
-    ],
-  },
-];
-
 // Données structurées FAQPage (mêmes textes que la page) pour les moteurs de
 // recherche.
-const FAQ_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: { "@type": "Answer", text: item.answer.join(" ") },
-  })),
-};
+function faqJsonLd(langue, questions) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: langue,
+    mainEntity: questions.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.reponse.join(" ") },
+    })),
+  };
+}
 
-export default function HeritageFaq() {
+export default function HeritageFaq({ langue, textes }) {
   const [open, setOpen] = useState(null);
   const uid = useId();
 
@@ -75,18 +42,18 @@ export default function HeritageFaq() {
       <div className="container">
         <div className="section-head mb--50">
           <div className="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
-            <span className="subtitle">Questions fréquentes</span>
+            <span className="subtitle">{textes.intitule}</span>
           </div>
           <h2
             id={`${uid}-titre`}
             className="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2"
           >
-            Vos questions, nos réponses.
+            {textes.titre}
           </h2>
         </div>
 
         <div className={styles.list}>
-          {FAQ.map((item, index) => {
+          {textes.questions.map((item, index) => {
             const isOpen = open === index;
             const buttonId = `${uid}-q${index}`;
             const panelId = `${uid}-r${index}`;
@@ -121,7 +88,7 @@ export default function HeritageFaq() {
                   className={styles.panel}
                 >
                   <div className={styles.panelInner}>
-                    {item.answer.map((paragraph) => (
+                    {item.reponse.map((paragraph) => (
                       <p key={paragraph} className={`edu-para ${styles.answer}`}>
                         {paragraph}
                       </p>
@@ -136,8 +103,8 @@ export default function HeritageFaq() {
 
       <script
         type="application/ld+json"
-        // Contenu statique défini ci-dessus (aucune donnée utilisateur).
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }}
+        // Contenu statique de data/heritage-textes (aucune donnée utilisateur).
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(langue, textes.questions)) }}
       />
     </section>
   );

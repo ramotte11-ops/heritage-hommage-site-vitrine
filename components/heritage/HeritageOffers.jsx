@@ -10,7 +10,7 @@ import styles from "./HeritageOffers.module.scss";
 // pour les deux autres), apparition tmp-fade-in échelonnée.
 //
 // Aucun tarif n'est défini : la zone « prix » Reeni porte la nature de l'offre
-// (décision PO 014B). Durée de 5 ans volontairement non affichée.
+// (décision PO 014B). Durée de 10 ans volontairement non affichée.
 // Retirés de cette copie : prix et offres de démonstration, liens /contact.
 
 // Builder et espace partenaires pas encore raccordés : boutons provisoires,

@@ -1,7 +1,5 @@
-"use client";
-import { toast } from "react-toastify";
 import styles from "./HeritageCommitment.module.scss";
-import { BUILDER_CREATE_URL } from "./heritage-links";
+import { builderCreateUrl } from "./heritage-links";
 
 // Section « L'engagement HERITAGE » — remplace sur /index-09 la section des
 // trois offres (HeritageOffers, conservée dans le dépôt). Décision PO : parler
@@ -12,31 +10,14 @@ import { BUILDER_CREATE_URL } from "./heritage-links";
 // teinte ni lumière, champagne réservé aux accents (filets, icônes, numéros,
 // bouton). Accent champagne via --color-primary, redéfinie localement.
 
-// Builder unique : aucune adresse publique de l'entrée invité n'est confirmée
-// (le parcours invité n'est publié qu'en développement côté Builder). Tant que
-// href vaut null, le bouton affiche le message provisoire du site.
-// Renseigner href avec l'adresse validée par le QG suffit à le raccorder.
-const CTA = {
-  label: "Commencer gratuitement",
-  href: BUILDER_CREATE_URL, // mission site vitrine : Builder existant (/creer)
-  pending: "La création d’hommage sera bientôt disponible.",
-};
+// Icônes des trois étapes ; leurs textes : textes.engagement.etapes.
+const ICONS = ["fa-pen-nib", "fa-eye", "fa-share-nodes"];
 
-const STEPS = [
-  { icon: "fa-pen-nib", title: "Créez", text: "Sans compte au départ." },
-  { icon: "fa-eye", title: "Découvrez", text: "Votre hommage prend vie." },
-  {
-    icon: "fa-share-nodes",
-    title: "Partagez",
-    text: "Un avis gratuit pendant 45 jours, sous conditions.",
-  },
-];
-
-function StartButton() {
+function StartButton({ label, href }) {
   const className = `tmp-btn hover-icon-reverse radius-round ${styles.button}`;
   const inner = (
     <span className="icon-reverse-wrapper">
-      <span className="btn-text">{CTA.label}</span>
+      <span className="btn-text">{label}</span>
       <span className="btn-icon">
         <i className="fa-sharp fa-regular fa-arrow-right" aria-hidden="true" />
       </span>
@@ -45,25 +26,14 @@ function StartButton() {
       </span>
     </span>
   );
-  if (CTA.href) {
-    return (
-      <a className={className} href={CTA.href}>
-        {inner}
-      </a>
-    );
-  }
   return (
-    <button
-      type="button"
-      className={className}
-      onClick={() => toast.info(CTA.pending, { autoClose: 4000 })}
-    >
+    <a className={className} href={href}>
       {inner}
-    </button>
+    </a>
   );
 }
 
-export default function HeritageCommitment() {
+export default function HeritageCommitment({ langue, textes }) {
   return (
     <section
       className={`our-price-plan-area tmp-section-gapTop ${styles.commitment}`}
@@ -73,18 +43,16 @@ export default function HeritageCommitment() {
       <div className="container">
         <div className="section-head mb--50">
           <div className="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
-            <span className="subtitle">L’engagement HERITAGE</span>
+            <span className="subtitle">{textes.intitule}</span>
           </div>
           <h2
             id="engagement-titre"
             className="title split-collab tmp-scroll-trigger tmp-fade-in animation-order-2"
           >
-            Un premier hommage, gratuitement.
+            {textes.titre}
           </h2>
           <p className="description section-sm tmp-scroll-trigger tmp-fade-in animation-order-3">
-            HERITAGE met à votre disposition son outil de création pour réaliser
-            un avis de décès personnel et le publier gratuitement, sous
-            conditions.
+            {textes.description}
           </p>
         </div>
 
@@ -93,27 +61,23 @@ export default function HeritageCommitment() {
           className={`education-experience-card tmp-scroll-trigger tmp-fade-in animation-order-4 ${styles.panel}`}
         >
           <ol className={styles.steps}>
-            {STEPS.map((step, index) => (
-              <li key={step.title} className={styles.step}>
+            {textes.etapes.map((step, index) => (
+              <li key={step.titre} className={styles.step}>
                 <span className={styles.icon} aria-hidden="true">
-                  <i className={`fa-regular ${step.icon}`} />
+                  <i className={`fa-regular ${ICONS[index]}`} />
                 </span>
                 <span className={`edu-sub-title ${styles.stepNumber}`} aria-hidden="true">
                   0{index + 1}
                 </span>
-                <h3 className={`edu-title ${styles.stepTitle}`}>{step.title}</h3>
-                <p className={`edu-para ${styles.stepText}`}>{step.text}</p>
+                <h3 className={`edu-title ${styles.stepTitle}`}>{step.titre}</h3>
+                <p className={`edu-para ${styles.stepText}`}>{step.texte}</p>
               </li>
             ))}
           </ol>
 
           <div className={styles.cta}>
-            <StartButton />
-            <p className={styles.note}>
-              Publication gratuite possible dans les 10 jours suivant la
-              première sauvegarde durable, pour une durée de publication de
-              45&nbsp;jours, sous conditions.
-            </p>
+            <StartButton label={textes.commencer} href={builderCreateUrl(langue)} />
+            <p className={styles.note}>{textes.note}</p>
           </div>
         </div>
       </div>
