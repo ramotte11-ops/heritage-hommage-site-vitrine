@@ -26,7 +26,7 @@ export default function HeritageFilm({ film, textes }) {
       id={FILM_ID}
       aria-labelledby="film-titre"
     >
-      <div className="container">
+      <div className={`container ${styles.contenu}`}>
         <div className="section-head mb--50">
           <div className="section-sub-title center-title tmp-scroll-trigger tmp-fade-in animation-order-1">
             <span className="subtitle">{textes.intitule}</span>
