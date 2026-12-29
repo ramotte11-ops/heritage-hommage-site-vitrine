@@ -1,4 +1,5 @@
 import { FILMS } from "@/data/heritage-films";
+import { COLLECTIONS } from "@/data/heritage-univers";
 import { getTextes } from "@/data/heritage-textes";
 import { ancre } from "@/lib/langues";
 import HeritageHeader from "./HeritageHeader";
@@ -6,6 +7,7 @@ import HeroElise from "./HeroElise";
 import HeritageFilm from "./HeritageFilm";
 import HeritageEssence from "./HeritageEssence";
 import HeritageMemories from "./HeritageMemories";
+import HeritageUnivers from "./HeritageUnivers";
 import HeritageFreeNotice from "./HeritageFreeNotice";
 import HeritageHowItWorks from "./HeritageHowItWorks";
 import HeritageCommitment from "./HeritageCommitment";
@@ -32,6 +34,11 @@ export default function HeritageLanding({ langue }) {
       {film && <HeritageFilm film={film} textes={t.film} />}
       <HeritageEssence textes={t.essence} bientot={t.bientot} lienFilm={lienFilm} />
       <HeritageMemories textes={t.souvenirs} />
+      <HeritageUnivers
+        langue={langue}
+        textes={t.univers}
+        collection={COLLECTIONS.intemporel}
+      />
       <HeritageFreeNotice langue={langue} textes={t.avis} />
       <HeritageHowItWorks textes={t.fonctionnement} signature={t.signature} />
       <HeritageCommitment langue={langue} textes={t.engagement} />

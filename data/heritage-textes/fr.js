@@ -6,7 +6,10 @@ export default {
       "Créez un hommage numérique pour transmettre la mémoire d’un proche : récit de vie, photographies et souvenirs. Commencez gratuitement, à votre rythme.",
     imagePartage: "Élise, le regard levé, dans une lumière champagne",
   },
-  marque: { hautDePage: "HERITAGE Hommage — haut de page" },
+  marque: {
+    hautDePage: "HERITAGE Hommage — haut de page",
+    accueil: "HERITAGE Hommage — accueil",
+  },
   signature: ["La famille raconte.", "HERITAGE met en forme."],
   bientot: {
     section: "Cette section arrive bientôt.",
@@ -41,6 +44,7 @@ export default {
     intitule: "Le film",
     titre: "Un écrin pour chaque histoire.",
     lire: "Regarder le film HERITAGE",
+    duree: "1 min 14 s",
     description:
       "Film de présentation en images et en musique, sans voix : une famille rassemble ses souvenirs et crée un hommage avec HERITAGE.",
   },
@@ -84,6 +88,30 @@ export default {
       },
     ],
     image: "Album de famille ancien ouvert sur des photographies de moments partagés",
+  },
+  univers: {
+    intitule: "Nos univers",
+    titre: "À chaque vie, ses traditions.",
+    description:
+      "Six univers artistiques pour accompagner chaque famille, dans le respect de ses traditions et de sa sensibilité.",
+    explorer: "Explorer nos univers",
+    fiction: "Aperçus réalisés avec HERITAGE. Les personnes et les messages sont fictifs.",
+    noms: {
+      universel: "Essence",
+      musulman: "Musulman",
+      juif: "Juif",
+      indien: "Indien",
+      africain: "Africain",
+      chretien: "Chrétien",
+    },
+    rubriques: {
+      hero: "Le portrait",
+      recit: "Le récit de vie",
+      traditions: "Les traditions",
+      galerie: "Les souvenirs de famille",
+      gestes: "Les gestes symboliques",
+      contributions: "Les mots des proches",
+    },
   },
   avis: {
     intitule: "Un premier hommage, gratuitement",
@@ -180,6 +208,41 @@ export default {
         ],
       },
     ],
+  },
+  galerie: {
+    seo: {
+      titre: "Nos univers — HERITAGE Hommage",
+      description:
+        "Découvrez les six univers artistiques d’HERITAGE, dans les collections Intemporel et Épure : portraits, récits de vie, traditions et souvenirs de famille.",
+    },
+    intitule: "La galerie",
+    titre: "Un univers pour chaque histoire.",
+    introduction:
+      "Six univers, deux collections. Prenez le temps de les parcourir, et d’imaginer l’hommage qui ressemblera à votre proche.",
+    collection: "Collection présentée",
+    collections: {
+      intemporel: "La chaleur des matières, des ornements et des dorures.",
+      epure: "La lumière, l’espace et la délicatesse du trait.",
+    },
+    sommaire: "Aller à un univers",
+    ambiances: {
+      universel: "Les fleurs, les feuillages et la douceur, sans symbole religieux.",
+      musulman: "Le vert profond, les arches ajourées et la calligraphie.",
+      juif: "Le bleu profond, la grenade et l’étoile de David.",
+      indien: "Le pourpre, la fleur de lotus et les arches sculptées.",
+      africain: "Les terres chaudes, la protée et les motifs géométriques.",
+      chretien: "Le violet profond, le lys et la croix.",
+    },
+    rubriques: "Autres rubriques de l’hommage",
+    agrandir: "Agrandir",
+    visionneuse: "Aperçu agrandi",
+    fermer: "Fermer",
+    precedent: "Aperçu précédent",
+    suivant: "Aperçu suivant",
+    invitationTitre: "Et si nous racontions son histoire ?",
+    invitation: "Commencez gratuitement, sans compte au départ. Votre univers se choisit librement.",
+    creer: "Créer mon hommage",
+    accueil: "Revenir à l’accueil",
   },
   contact: {
     intitule: "Contact",

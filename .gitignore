@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# films HERITAGE : jamais dans ce dépôt public
+/public/film-prive/
+*.mp4
+*.mov
+*.webm

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import privateAccess from "../netlify/edge-functions/private-access.js";
 import { createSessionCookie } from "../netlify/lib/private-session.js";
-import { FILMS } from "../data/heritage-films.js";
+import { FILMS, lireSource } from "../data/heritage-films.js";
 import { LEGAL_DOCUMENTS } from "../data/heritage-legal.js";
 import { LEGAL_SLUGS } from "../data/heritage-legal-slugs.js";
 import { getTextes } from "../data/heritage-textes/index.js";
@@ -11,9 +11,15 @@ import {
   builderCreateUrl,
   builderOwnerUrl,
 } from "../components/heritage/heritage-links.js";
-import { VERSIONS, metadataAccueil } from "../lib/heritage-metadata.js";
+import { VERSIONS, VERSIONS_UNIVERS, metadataAccueil, metadataUnivers } from "../lib/heritage-metadata.js";
 import { redirectionDeLangue } from "../lib/language-routing.js";
-import { CHEMINS, LANGUES, langueDuNavigateur, lienDeChoix } from "../lib/langues.js";
+import {
+  CHEMINS,
+  CHEMINS_UNIVERS,
+  LANGUES,
+  langueDuNavigateur,
+  lienDeChoix,
+} from "../lib/langues.js";
 
 const origin = "https://herelys.com";
 const aller = (chemin, { langues, cookie, method = "GET" } = {}) =>
@@ -53,8 +59,9 @@ test("no French sentence is left untranslated in English or Spanish", () => {
     const identiques = Object.entries(feuilles(getTextes(langue)))
       .filter(([cle, texte]) => texte === fr[cle])
       .map(([cle]) => cle);
-    // « Contact » s'écrit de la même façon en anglais.
-    const permis = langue === "en" ? ["contact.intitule", "pied.contact"] : [];
+    // « Contact » et « Essence » s'écrivent de la même façon en anglais.
+    const permis =
+      langue === "en" ? ["univers.noms.universel", "contact.intitule", "pied.contact"] : [];
     assert.deepEqual(identiques, permis, langue);
   }
 });
@@ -128,6 +135,20 @@ test("an explicit choice is remembered and beats the browser language", () => {
   assert.equal(aller("/", { langues: "fr", cookie: "es" }).url.pathname, "/es");
 });
 
+test("changing language in the gallery stays in the gallery", () => {
+  for (const langue of LANGUES) {
+    const choix = aller(lienDeChoix(langue, "univers"), { langues: "en", cookie: "es" });
+    assert.equal(choix.memoriser, langue);
+    assert.equal(choix.url.href, new URL(CHEMINS_UNIVERS[langue], origin).href);
+    assert.equal(aller(CHEMINS_UNIVERS[langue], { langues: "es", cookie: "en" }), null);
+  }
+  for (const page of ["xx", "__proto__", "constructor", "//evil.example", ""]) {
+    const choix = aller(`/?langue=en&page=${encodeURIComponent(page)}`, { langues: "fr" });
+    assert.equal(choix.url.pathname, "/en", page);
+    assert.equal(choix.url.origin, origin);
+  }
+});
+
 test("unknown languages are ignored and never redirect outside the site", () => {
   for (const valeur of ["xx", "EN", "//evil.example", "https://evil.example", ""]) {
     const decision = aller(`/?langue=${encodeURIComponent(valeur)}`, { langues: "en" });
@@ -145,18 +166,29 @@ test("every other address is served as is, so shared links keep their language",
   assert.equal(aller("/", { langues: "en", method: "POST" }), null);
 });
 
-test("search metadata is canonical and reciprocal for each language", () => {
+test("search metadata is canonical and reciprocal for each page and language", () => {
   assert.deepEqual(VERSIONS, { fr: "/", en: "/en", es: "/es", "x-default": "/" });
+  assert.deepEqual(VERSIONS_UNIVERS, {
+    fr: "/univers",
+    en: "/en/universes",
+    es: "/es/universos",
+    "x-default": "/univers",
+  });
   const titres = new Set();
-  for (const langue of LANGUES) {
-    const m = metadataAccueil(langue);
-    assert.equal(m.alternates.canonical, CHEMINS[langue]);
-    assert.deepEqual(m.alternates.languages, VERSIONS);
-    assert.equal(m.openGraph.url, CHEMINS[langue]);
-    assert.ok(m.description.length <= 170, `${langue} ${m.description.length}`);
-    titres.add(m.title);
+  for (const [metadata, chemins, versions] of [
+    [metadataAccueil, CHEMINS, VERSIONS],
+    [metadataUnivers, CHEMINS_UNIVERS, VERSIONS_UNIVERS],
+  ]) {
+    for (const langue of LANGUES) {
+      const m = metadata(langue);
+      assert.equal(m.alternates.canonical, chemins[langue]);
+      assert.deepEqual(m.alternates.languages, versions);
+      assert.equal(m.openGraph.url, chemins[langue]);
+      assert.ok(m.description.length <= 170, `${langue} ${m.description.length}`);
+      titres.add(m.title);
+    }
   }
-  assert.equal(titres.size, LANGUES.length);
+  assert.equal(titres.size, 2 * LANGUES.length);
 });
 
 test("Builder links carry the language, and contact uses the official address", () => {
@@ -173,9 +205,31 @@ test("legal links match the documents, with the same French labels", () => {
   }
 });
 
-test("films stay hidden until they are ready, English and Spanish included", () => {
+test("films stay hidden until their address is configured", () => {
   assert.deepEqual(Object.keys(FILMS), LANGUES);
-  for (const langue of LANGUES) assert.equal(FILMS[langue], null, langue);
+  for (const langue of LANGUES) {
+    const adresse = process.env[`HERITAGE_FILM_${langue.toUpperCase()}`];
+    if (!adresse) assert.equal(FILMS[langue], null, langue);
+  }
+});
+
+test("only a Mux identifier or an MP4 file is accepted as a film", () => {
+  assert.deepEqual(lireSource(" mux:AbCdEf0123456789 "), { type: "mux", id: "AbCdEf0123456789" });
+  for (const src of ["/film-prive/heritage-film-fr.mp4", "https://films.example/fr.mp4"]) {
+    assert.deepEqual(lireSource(src), { type: "fichier", src });
+  }
+  for (const refus of [
+    undefined,
+    "",
+    "mux:",
+    "mux:../../x",
+    "http://films.example/fr.mp4",
+    "//evil.example/fr.mp4",
+    "javascript:alert(1)//.mp4",
+    "https://films.example/page",
+  ]) {
+    assert.equal(lireSource(refus), null, String(refus));
+  }
 });
 
 test("the private gate also covers the language pages, and lets the choice through once invited", async () => {
@@ -193,7 +247,7 @@ test("the private gate also covers the language pages, and lets the choice throu
         });
       },
     };
-    for (const chemin of ["/en", "/es", "/?langue=en", "/sitemap.xml", "/robots.txt"]) {
+    for (const chemin of ["/en", "/es", "/univers", "/en/universes", "/?langue=en", "/sitemap.xml", "/robots.txt"]) {
       const reponse = await privateAccess(
         new Request(origin + chemin, { headers: { accept: "text/html" } }),
         context

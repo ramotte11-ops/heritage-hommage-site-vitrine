@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { policesHeritage } from "./polices";
 import styles from "./HeritageFilm.module.scss";
 
 // Section du film de découverte. Rien n'est téléchargé avant le clic : la page
@@ -41,7 +43,7 @@ export default function HeritageFilm({ film, textes }) {
   const [lecture, setLecture] = useState(false);
   return (
     <section
-      className={`tmp-section-gapTop ${styles.film}`}
+      className={`tmp-section-gapTop ${styles.film} ${policesHeritage}`}
       id={FILM_ID}
       aria-labelledby="film-titre"
     >
@@ -65,12 +67,19 @@ export default function HeritageFilm({ film, textes }) {
               type="button"
               className={styles.lire}
               onClick={() => setLecture(true)}
-              aria-label={textes.lire}
               aria-describedby="film-description"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={film.affiche} alt="" className={styles.media} loading="lazy" />
+              <Image
+                src={film.affiche}
+                alt=""
+                width={1920}
+                height={1080}
+                sizes="(min-width: 1140px) 1080px, 94vw"
+                className={styles.media}
+              />
               <span className={styles.icone} aria-hidden="true" />
+              <span className="visually-hidden">{textes.lire}</span>{" "}
+              <span className={styles.duree}>{textes.duree}</span>
             </button>
           )}
         </div>

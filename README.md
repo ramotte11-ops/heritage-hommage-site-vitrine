@@ -10,10 +10,19 @@
 
 - **Modifier un texte** : changer la même ligne dans les trois fichiers. `npm test` refuse un texte manquant, vide ou resté en français.
 - **Choix de la langue** : `lib/language-routing.js`, à la racine `/` seulement. Un choix (`/?langue=en`) est gardé un an dans le cookie `heritage_langue`, qui ne contient que ce code.
-- **Film** : `data/heritage-films.js`. Une langue sans film masque la section. Dépôt public : ne pas y déposer le film avant la décision d'ouverture.
+- **Film** : l'adresse de chaque version vient des variables `HERITAGE_FILM_FR`, `HERITAGE_FILM_EN` et `HERITAGE_FILM_ES` (`data/heritage-films.js`), lues à la construction du site. Une langue sans adresse masque la section. Dépôt public : ne jamais y déposer les films ; en local, `public/film-prive/` est ignoré par Git.
+- **Avis de décès** : une composition par langue, `avis-deces-*` dans `public/assets/images/heritage/`.
 - **Pages d'information** : versions de travail, en français seulement.
 
 Les pages publiées sont dans `app/(fr)`, `app/(en)` et `app/(es)`. Les démos du template d'origine sont dans `app/(demos)` : elles ne répondent pas en production.
+
+## Galerie des univers
+
+Adresses : `/univers`, `/en/universes`, `/es/universos`. Douze identités : six univers, chacun en Intemporel et en Épure (`?collection=epure`).
+
+- **Images** : captures fixes du moteur de rendu du Builder, avec des personnes et des messages fictifs, dans `public/assets/images/heritage/univers/<univers>-<collection>/<langue>/`. Une image remplacée doit garder sa taille, ou mettre à jour `data/heritage-univers-dimensions.js` (`npm test` le vérifie).
+- **Noms** : les identifiants sont ceux du Builder ; « universel » s'affiche « Essence ». Les noms et descriptions sont dans les fichiers de textes, clés `univers` et `galerie`.
+- **Aucune création ici** : « Créer mon hommage » ouvre le Builder.
 
 ## Vérifier
 

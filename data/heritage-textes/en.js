@@ -7,7 +7,10 @@ export default {
       "Create an online tribute to pass on the memory of a loved one: their life story, photographs, and memories. Start for free, at your own pace.",
     imagePartage: "Élise looking upward, bathed in a champagne light",
   },
-  marque: { hautDePage: "HERITAGE Hommage — back to top" },
+  marque: {
+    hautDePage: "HERITAGE Hommage — back to top",
+    accueil: "HERITAGE Hommage — home page",
+  },
   signature: ["Your family tells the story.", "HERITAGE gives it form."],
   bientot: {
     section: "This section is coming soon.",
@@ -42,6 +45,7 @@ export default {
     intitule: "The film",
     titre: "A beautiful setting for every story.",
     lire: "Watch the HERITAGE film",
+    duree: "1:14 min",
     description:
       "A short film told in images and music, with no voice-over: a family gathers its memories and creates a tribute with HERITAGE.",
   },
@@ -81,6 +85,30 @@ export default {
       },
     ],
     image: "An old family album open to photographs of shared moments",
+  },
+  univers: {
+    intitule: "Our universes",
+    titre: "Every life has its own traditions.",
+    description:
+      "Six artistic universes to accompany every family, with respect for its traditions and its sensibility.",
+    explorer: "Explore our universes",
+    fiction: "Previews made with HERITAGE. The people and messages are fictional.",
+    noms: {
+      universel: "Essence",
+      musulman: "Muslim",
+      juif: "Jewish",
+      indien: "Indian",
+      africain: "African",
+      chretien: "Christian",
+    },
+    rubriques: {
+      hero: "The portrait",
+      recit: "The life story",
+      traditions: "The traditions",
+      galerie: "The family memories",
+      gestes: "The symbolic gestures",
+      contributions: "Words from loved ones",
+    },
   },
   avis: {
     intitule: "A first tribute, free of charge",
@@ -171,6 +199,41 @@ export default {
         ],
       },
     ],
+  },
+  galerie: {
+    seo: {
+      titre: "Our universes — HERITAGE Hommage",
+      description:
+        "Discover the six artistic universes of HERITAGE, in the Intemporel and Épure collections: portraits, life stories, traditions, and family memories.",
+    },
+    intitule: "The gallery",
+    titre: "A universe for every story.",
+    introduction:
+      "Six universes, two collections. Take your time to wander through them, and imagine the tribute that will reflect your loved one.",
+    collection: "Collection on display",
+    collections: {
+      intemporel: "The warmth of rich textures, ornament, and gold.",
+      epure: "Light, space, and the delicacy of a drawn line.",
+    },
+    sommaire: "Go to a universe",
+    ambiances: {
+      universel: "Flowers, foliage, and gentleness, with no religious symbol.",
+      musulman: "Deep green, openwork arches, and calligraphy.",
+      juif: "Deep blue, the pomegranate, and the Star of David.",
+      indien: "Burgundy, the lotus flower, and carved arches.",
+      africain: "Warm earth tones, the protea, and geometric patterns.",
+      chretien: "Deep purple, the lily, and the cross.",
+    },
+    rubriques: "Other sections of the tribute",
+    agrandir: "Enlarge",
+    visionneuse: "Enlarged preview",
+    fermer: "Close",
+    precedent: "Previous preview",
+    suivant: "Next preview",
+    invitationTitre: "Shall we tell their story?",
+    invitation: "Start for free, with no account needed at first. The universe is yours to choose.",
+    creer: "Create my tribute",
+    accueil: "Back to the home page",
   },
   contact: {
     intitule: "Contact",

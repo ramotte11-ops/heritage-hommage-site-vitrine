@@ -22,26 +22,21 @@ const DESKTOP_SIZES =
   "(min-width: 1400px) 1296px, (min-width: 1200px) 1116px, (min-width: 992px) 936px, (min-width: 768px) 696px, 100vw";
 
 // Libellés et descriptions : textes.clair / sombre, textes.imageClaire / imageSombre.
-// Les compositions contiennent du texte français : versions EN / ES à venir (16-D).
-const THEMES = [
-  {
-    id: "light",
-    src: "/assets/images/heritage/avis-deces-light.png",
-    mobileSrc: "/assets/images/heritage/avis-deces-light-mobile.png",
-  },
-  {
-    id: "dark",
-    src: "/assets/images/heritage/avis-deces-dark.png",
-    mobileSrc: "/assets/images/heritage/avis-deces-dark-mobile.png",
-  },
-];
+// Les compositions contiennent du texte : une version par langue, mêmes cadrages.
+// Français : fichiers PNG d'origine validés PO. EN / ES : versions traduites (16-D).
+const THEMES = [{ id: "light" }, { id: "dark" }];
+const IMAGES = "/assets/images/heritage/avis-deces";
+const source = (theme, langue, mobile = "") =>
+  langue === "fr"
+    ? `${IMAGES}-${theme}${mobile}.png`
+    : `${IMAGES}-${theme}${mobile}-${langue}.webp`;
 
-function Composition({ theme, alt }) {
+function Composition({ theme, langue, alt }) {
   const {
     props: { srcSet: mobileSrcSet },
   } = getImageProps({
     alt,
-    src: theme.mobileSrc,
+    src: source(theme.id, langue, "-mobile"),
     width: 1520,
     height: 910,
     sizes: "100vw",
@@ -49,7 +44,7 @@ function Composition({ theme, alt }) {
   // Les deux ambiances sont chargées d'emblée : la bascule est immédiate.
   const { props: desktopProps } = getImageProps({
     alt,
-    src: theme.src,
+    src: source(theme.id, langue),
     width: 1672,
     height: 941,
     sizes: DESKTOP_SIZES,
@@ -117,7 +112,7 @@ export default function HeritageFreeNotice({ langue, textes }) {
                 key={theme.id}
                 className={`tab-pane fade ${active === theme.id ? "show active" : ""}`}
               >
-                <Composition theme={theme} alt={descriptions[theme.id]} />
+                <Composition theme={theme} langue={langue} alt={descriptions[theme.id]} />
               </div>
             ))}
           </div>
@@ -129,7 +124,7 @@ export default function HeritageFreeNotice({ langue, textes }) {
             aria-label={textes.ambiance}
           >
             {THEMES.map((theme) => (
-              <li key={theme.id}>
+              <li key={theme.id} role="presentation">
                 <button
                   type="button"
                   className={`nav-link ${active === theme.id ? "active" : ""}`}

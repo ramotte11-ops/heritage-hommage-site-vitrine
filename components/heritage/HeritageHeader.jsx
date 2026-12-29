@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 import HeritageLogo from "./HeritageLogo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { builderOwnerUrl } from "./heritage-links";
-import { ancre } from "@/lib/langues";
+import { CHEMINS_UNIVERS, ancre } from "@/lib/langues";
 import styles from "./HeritageHeader.module.scss";
 
 // Mêmes polices que le Hero Élise (fichiers identiques, servis une seule fois).
@@ -28,7 +28,7 @@ const textFont = EB_Garamond({
 function navItems(langue, textes, lienFilm) {
   return [
     { id: "decouvrir", label: textes.decouvrir, href: lienFilm },
-    { id: "hommages", label: textes.hommages, href: null },
+    { id: "hommages", label: textes.hommages, href: CHEMINS_UNIVERS[langue] },
     // Mission 013B (autorisation PO) : section « Comment ça marche ».
     {
       id: "fonctionnement",
@@ -63,7 +63,15 @@ function NavEntry({ item, className, onNavigate, pendingMessage }) {
   );
 }
 
-export default function HeritageHeader({ langue, textes, marque, bientot, lienFilm }) {
+// `page` : page affichée (lib/langues.js, PAGES), gardée quand on change de langue.
+export default function HeritageHeader({
+  langue,
+  textes,
+  marque,
+  bientot,
+  lienFilm,
+  page = "accueil",
+}) {
   const items = navItems(langue, textes, lienFilm);
   const ownerSpace = {
     id: "owner-space",
@@ -140,7 +148,11 @@ export default function HeritageHeader({ langue, textes, marque, bientot, lienFi
       className={`${styles.header} ${sticky ? styles.isSticky : ""} ${titleFont.variable} ${textFont.variable}`}
     >
       <div className={styles.bar}>
-        <a href="#home" className={styles.brand} aria-label={marque.hautDePage}>
+        <a
+          href={page === "accueil" ? "#home" : ancre(langue, "home")}
+          className={styles.brand}
+          aria-label={page === "accueil" ? marque.hautDePage : marque.accueil}
+        >
           <HeritageLogo />
         </a>
 
@@ -156,7 +168,7 @@ export default function HeritageHeader({ langue, textes, marque, bientot, lienFi
               </li>
             ))}
           </ul>
-          <LanguageSwitcher langue={langue} label={textes.langues} />
+          <LanguageSwitcher langue={langue} label={textes.langues} page={page} />
           <NavEntry item={ownerSpace} className={styles.cta} />
         </nav>
 
@@ -217,7 +229,7 @@ export default function HeritageHeader({ langue, textes, marque, bientot, lienFi
             </li>
           </ul>
         </nav>
-        <LanguageSwitcher langue={langue} label={textes.langues} mobile />
+        <LanguageSwitcher langue={langue} label={textes.langues} page={page} mobile />
       </div>
     </header>
   );

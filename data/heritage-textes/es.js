@@ -7,7 +7,10 @@ export default {
       "Cree un homenaje digital para transmitir la memoria de un ser querido: relato de vida, fotografías y recuerdos. Empiece gratis, a su propio ritmo.",
     imagePartage: "Élise, con la mirada en alto, bajo una luz color champán",
   },
-  marque: { hautDePage: "HERITAGE Hommage — volver arriba" },
+  marque: {
+    hautDePage: "HERITAGE Hommage — volver arriba",
+    accueil: "HERITAGE Hommage — inicio",
+  },
   signature: ["La familia cuenta.", "HERITAGE da forma."],
   bientot: {
     section: "Esta sección llegará muy pronto.",
@@ -42,6 +45,7 @@ export default {
     intitule: "La película",
     titre: "Un marco delicado para cada historia.",
     lire: "Ver la película de HERITAGE",
+    duree: "1 min y 14 s",
     description:
       "Película de presentación en imágenes y música, sin voz: una familia reúne sus recuerdos y crea un homenaje con HERITAGE.",
   },
@@ -85,6 +89,30 @@ export default {
       },
     ],
     image: "Antiguo álbum familiar abierto con fotografías de momentos compartidos",
+  },
+  univers: {
+    intitule: "Nuestros universos",
+    titre: "A cada vida, sus tradiciones.",
+    description:
+      "Seis universos artísticos para acompañar a cada familia, con respeto por sus tradiciones y su sensibilidad.",
+    explorer: "Explorar nuestros universos",
+    fiction: "Imágenes creadas con HERITAGE. Las personas y los mensajes son ficticios.",
+    noms: {
+      universel: "Esencia",
+      musulman: "Musulmán",
+      juif: "Judío",
+      indien: "De la India",
+      africain: "Africano",
+      chretien: "Cristiano",
+    },
+    rubriques: {
+      hero: "El retrato",
+      recit: "El relato de vida",
+      traditions: "Las tradiciones",
+      galerie: "Los recuerdos de familia",
+      gestes: "Los gestos simbólicos",
+      contributions: "Las palabras de los seres queridos",
+    },
   },
   avis: {
     intitule: "Un primer homenaje, gratis",
@@ -179,6 +207,41 @@ export default {
         ],
       },
     ],
+  },
+  galerie: {
+    seo: {
+      titre: "Nuestros universos — HERITAGE Hommage",
+      description:
+        "Descubra los seis universos artísticos de HERITAGE, en las colecciones Intemporel y Épure: retratos, relatos de vida, tradiciones y recuerdos de familia.",
+    },
+    intitule: "La galería",
+    titre: "Un universo para cada historia.",
+    introduction:
+      "Seis universos, dos colecciones. Recórralos con calma e imagine el homenaje que se parecerá a su ser querido.",
+    collection: "Colección expuesta",
+    collections: {
+      intemporel: "La calidez de las texturas, los ornamentos y los dorados.",
+      epure: "La luz, el espacio y la delicadeza del trazo.",
+    },
+    sommaire: "Ir a un universo",
+    ambiances: {
+      universel: "Las flores, el follaje y la dulzura, sin símbolo religioso.",
+      musulman: "El verde profundo, los arcos calados y la caligrafía.",
+      juif: "El azul profundo, la granada y la estrella de David.",
+      indien: "El granate, la flor de loto y los arcos tallados.",
+      africain: "Las tierras cálidas, la protea y los motivos geométricos.",
+      chretien: "El violeta profundo, el lirio y la cruz.",
+    },
+    rubriques: "Otras secciones del homenaje",
+    agrandir: "Ampliar",
+    visionneuse: "Imagen ampliada",
+    fermer: "Cerrar",
+    precedent: "Imagen anterior",
+    suivant: "Imagen siguiente",
+    invitationTitre: "¿Y si contáramos su historia?",
+    invitation: "Empiece gratis, sin necesidad de cuenta al principio. El universo se elige libremente.",
+    creer: "Crear mi homenaje",
+    accueil: "Volver al inicio",
   },
   contact: {
     intitule: "Contacto",

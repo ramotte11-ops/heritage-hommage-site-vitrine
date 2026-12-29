@@ -14,7 +14,12 @@ import { COOKIE_LANGUE, DUREE_COOKIE, redirectionDeLangue } from "./lib/language
 // celle-ci est assurée en amont par l'Edge Function Netlify
 // (netlify/edge-functions/private-access.js), avant même ce fichier.
 
-const PUBLISHED = [/^\/$/, /^\/(?:en|es)\/?$/, /^\/informations\/[a-z-]+\/?$/];
+const PUBLISHED = [
+  /^\/$/,
+  /^\/(?:en|es)\/?$/,
+  /^\/(?:univers|en\/universes|es\/universos)\/?$/,
+  /^\/informations\/[a-z-]+\/?$/,
+];
 
 // Langue du visiteur, à la racine seulement (voir lib/language-routing.js).
 // La réponse dépend du visiteur : elle n'est jamais gardée en cache.
