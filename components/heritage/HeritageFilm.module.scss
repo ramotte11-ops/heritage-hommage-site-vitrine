@@ -1,4 +1,6 @@
 // Film de découverte — cadre sobre, filet champagne, aucun décor ajouté.
+// Taille : le film et ses textes se voient ensemble, sans défiler. Le format
+// 16/9 ne change jamais ; un téléphone tenu droit n'est concerné par aucune règle.
 
 $champagne: #dcaa62;
 $champagne-light: #f1cf93;
@@ -25,6 +27,56 @@ $champagne-light: #f1cf93;
   @media (max-width: 575.98px) {
     border-radius: 14px;
   }
+
+  // Tablette et ordinateur. Hauteur du film : ce que laissent l'en-tête, le titre
+  // et les textes (370px) ; sur un écran bas, le titre peut défiler (236px) pour
+  // que le film garde jusqu'à 440px.
+  @media (min-width: 768px) and (min-height: 540.02px) {
+    --hauteur: max(100vh - 370px, min(100vh - 236px, 440px));
+    max-width: min(1080px, calc(var(--hauteur) * 16 / 9));
+  }
+}
+
+// Téléphone à l'horizontale : trop peu de hauteur pour empiler. Les textes
+// passent à droite du film, qui prend la hauteur sous l'en-tête.
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 540px) {
+  .contenu {
+    --hauteur: calc(100vh - 95px);
+    @supports (height: 100svh) {
+      --hauteur: calc(100svh - 95px); // barre du navigateur affichée
+    }
+    display: grid;
+    grid-template-columns: minmax(0, calc(var(--hauteur) * 16 / 9)) minmax(240px, 1fr);
+    grid-template-rows: auto 1fr auto auto 1fr;
+    column-gap: 24px;
+    max-width: none;
+    padding-inline: 24px;
+
+    > :first-child {
+      grid-column: 1 / -1;
+    }
+    .cadre {
+      grid-area: 2 / 1 / 6 / 2;
+      align-self: center;
+      width: 100%;
+      border-radius: 14px;
+      scroll-margin-top: 83px; // en-tête fixe et un peu d'air
+    }
+    .description {
+      grid-area: 3 / 2;
+      max-width: 340px;
+      margin: 0 auto;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .credits {
+      grid-area: 4 / 2;
+      max-width: 340px;
+      margin: 10px auto 0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  }
 }
 
 .media {
@@ -33,6 +85,14 @@ $champagne-light: #f1cf93;
   height: 100%;
   border: 0;
   object-fit: cover;
+
+  // Plein écran : le film entier, même sur un écran plus allongé que lui.
+  &:fullscreen {
+    object-fit: contain;
+  }
+  &:-webkit-full-screen {
+    object-fit: contain;
+  }
 }
 
 .lire {

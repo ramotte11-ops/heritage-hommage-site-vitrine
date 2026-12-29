@@ -12,7 +12,22 @@ const lectureNative = () => "ManagedMediaSource" in window || !("MediaSource" in
 async function brancherHls(video, src, depart, echouer) {
   const { default: Hls } = await import("hls.js");
   if (!Hls.isSupported()) throw new Error("HLS non pris en charge");
+  // Ordinateur : qualité choisie pour un film de 1080px, sa taille maximale, même
+  // quand un écran bas le réduit. L'image reste aussi fine qu'avant.
+  const Plafond = class extends Hls.DefaultConfig.capLevelController {
+    get mediaWidth() {
+      return this.auMoins(super.mediaWidth, 1080);
+    }
+    get mediaHeight() {
+      return this.auMoins(super.mediaHeight, 607.5);
+    }
+    auMoins(taille, plancher) {
+      const ordinateur = taille > 0 && window.matchMedia("(min-width: 992px)").matches;
+      return ordinateur ? Math.max(taille, plancher * this.contentScaleFactor) : taille;
+    }
+  };
   const hls = new Hls({
+    capLevelController: Plafond,
     startPosition: depart || -1,
     capLevelToPlayerSize: true, // jamais plus de définition que l'écran n'en montre
     // Peu d'avance : un visiteur qui part ne fait pas livrer tout le film.
@@ -91,6 +106,28 @@ export default function HeritageLecteur({ film, titre, chargement, depart, surEr
       video.load();
     };
   }, [film, depart, surErreur]);
+
+  // Téléphone tourné pendant le film : la page change de hauteur au-dessus de lui.
+  // S'il était à l'écran, il y reste ; la lecture, elle, n'est jamais touchée.
+  useEffect(() => {
+    const cadre = ref.current.parentElement;
+    const paysage = window.matchMedia("(orientation: landscape) and (max-height: 540px)");
+    let visible = true;
+    const veille = new IntersectionObserver(([e]) => (visible = e.intersectionRatio > 0.4), {
+      threshold: 0.4,
+    });
+    const tourner = () => {
+      if (visible && !document.fullscreenElement) {
+        cadre.scrollIntoView({ block: paysage.matches ? "start" : "center", behavior: "instant" });
+      }
+    };
+    veille.observe(cadre);
+    paysage.addEventListener("change", tourner);
+    return () => {
+      veille.disconnect();
+      paysage.removeEventListener("change", tourner);
+    };
+  }, []);
 
   return (
     <>
