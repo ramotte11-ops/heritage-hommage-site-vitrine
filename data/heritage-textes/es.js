@@ -105,11 +105,11 @@ export default {
       "Vistas previas realizadas con HERITAGE. Las personas y los mensajes son ficticios; las fotografías se han creado con ayuda de la IA.",
     noms: {
       universel: "Esencia",
+      chretien: "Cristiano",
       musulman: "Musulmán",
       juif: "Judío",
       indien: "De la India",
       africain: "Africano",
-      chretien: "Cristiano",
     },
     rubriques: {
       hero: "El retrato",
@@ -232,11 +232,11 @@ export default {
     sommaire: "Ir a un universo",
     ambiances: {
       universel: "Las flores, el follaje y la dulzura, sin símbolo religioso.",
+      chretien: "El violeta profundo, el lirio y la cruz.",
       musulman: "El verde profundo, los arcos calados y la caligrafía.",
       juif: "El azul profundo, la granada y la estrella de David.",
       indien: "El granate, la flor de loto y los arcos tallados.",
       africain: "Las tierras cálidas, la protea y los motivos geométricos.",
-      chretien: "El violeta profundo, el lirio y la cruz.",
     },
     rubriques: "Otras secciones del homenaje",
     agrandir: "Ampliar",

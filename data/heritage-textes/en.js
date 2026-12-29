@@ -101,11 +101,11 @@ export default {
       "Previews made with HERITAGE. The people and messages are fictional; the photographs were created with the help of AI.",
     noms: {
       universel: "Essence",
+      chretien: "Christian",
       musulman: "Muslim",
       juif: "Jewish",
       indien: "Indian",
       africain: "African",
-      chretien: "Christian",
     },
     rubriques: {
       hero: "The portrait",
@@ -224,11 +224,11 @@ export default {
     sommaire: "Go to a universe",
     ambiances: {
       universel: "Flowers, foliage, and gentleness, with no religious symbol.",
+      chretien: "Deep purple, the lily, and the cross.",
       musulman: "Deep green, openwork arches, and calligraphy.",
       juif: "Deep blue, the pomegranate, and the Star of David.",
       indien: "Burgundy, the lotus flower, and carved arches.",
       africain: "Warm earth tones, the protea, and geometric patterns.",
-      chretien: "Deep purple, the lily, and the cross.",
     },
     rubriques: "Other sections of the tribute",
     agrandir: "Enlarge",
