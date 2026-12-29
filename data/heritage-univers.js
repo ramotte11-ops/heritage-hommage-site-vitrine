@@ -10,7 +10,7 @@ import { DIMENSIONS } from "./heritage-univers-dimensions.js";
 // Les identifiants sont ceux du Builder (config/artistic-catalogue.ts). Seul le
 // nom commercial change : « universel » s'appelle « Essence » dans la vitrine.
 // Ordre d'affichage choisi par la PO, dans la section d'accueil et la galerie.
-export const UNIVERS = ["universel", "chretien", "musulman", "juif", "indien", "africain"];
+export const UNIVERS = ["universel", "chretien", "musulman", "juif", "africain", "indien"];
 
 // Noms propres des deux collections : jamais traduits, comme dans le Builder.
 export const COLLECTIONS = { intemporel: "Intemporel", epure: "Épure" };

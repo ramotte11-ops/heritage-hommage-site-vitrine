@@ -11,7 +11,7 @@ const racine = new URL("../", import.meta.url);
 const fichier = (src) => new URL(`public${src}`, racine);
 
 test("the gallery shows six universes in two collections, Essence first", () => {
-  assert.deepEqual(UNIVERS, ["universel", "chretien", "musulman", "juif", "indien", "africain"]);
+  assert.deepEqual(UNIVERS, ["universel", "chretien", "musulman", "juif", "africain", "indien"]);
   assert.deepEqual(COLLECTIONS, { intemporel: "Intemporel", epure: "Épure" });
   assert.equal(getTextes("fr").univers.noms.universel, "Essence");
   for (const langue of LANGUES) {
