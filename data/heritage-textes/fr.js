@@ -104,11 +104,11 @@ export default {
       "Aperçus réalisés avec HERITAGE. Les personnes et les messages sont fictifs\u00a0; les photographies ont été créées avec l’aide de l’IA.",
     noms: {
       universel: "Essence",
+      chretien: "Chrétien",
       musulman: "Musulman",
       juif: "Juif",
-      indien: "Indien",
       africain: "Africain",
-      chretien: "Chrétien",
+      indien: "Indien",
     },
     rubriques: {
       hero: "Le portrait",
@@ -233,11 +233,11 @@ export default {
     sommaire: "Aller à un univers",
     ambiances: {
       universel: "Les fleurs, les feuillages et la douceur, sans symbole religieux.",
+      chretien: "Le violet profond, le lys et la croix.",
       musulman: "Le vert profond, les arches ajourées et la calligraphie.",
       juif: "Le bleu profond, la grenade et l’étoile de David.",
-      indien: "Le pourpre, la fleur de lotus et les arches sculptées.",
       africain: "Les terres chaudes, la protée et les motifs géométriques.",
-      chretien: "Le violet profond, le lys et la croix.",
+      indien: "Le pourpre, la fleur de lotus et les arches sculptées.",
     },
     rubriques: "Autres rubriques de l’hommage",
     agrandir: "Agrandir",
