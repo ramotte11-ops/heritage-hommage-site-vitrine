@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import privateAccess from "../netlify/edge-functions/private-access.js";
 import { createSessionCookie } from "../netlify/lib/private-session.js";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { FILMS, PIANO, lireSource } from "../data/heritage-films.js";
 import { LEGAL_DOCUMENTS } from "../data/heritage-legal.js";
 import { LEGAL_SLUGS } from "../data/heritage-legal-slugs.js";
@@ -84,6 +84,21 @@ test("former commercial terms never come back: 10 days, five years, Premium rene
     for (const [cle, texte] of Object.entries(feuilles(getTextes(langue)))) {
       assert.doesNotMatch(texte, perimes, `${langue} ${cle}`);
     }
+  }
+});
+
+test("fonts come from the site, with their licences, never from Google", () => {
+  const dossier = new URL("../components/heritage/", import.meta.url);
+  for (const f of readdirSync(dossier).filter((f) => /\.jsx?$/.test(f))) {
+    const code = readFileSync(new URL(f, dossier), "utf8").replace(/^\s*\/\/.*$/gm, "");
+    assert.doesNotMatch(code, /next\/font\/google|fonts\.(googleapis|gstatic)/, f);
+  }
+  const polices = readdirSync(new URL("polices/", dossier)).filter((f) => f.endsWith(".woff2"));
+  assert.equal(polices.length, 10);
+  const familles = polices.map((f) => f.replace(/(-\d+)?(-italique)?\.woff2$/, ""));
+  for (const famille of new Set(familles)) {
+    const licence = new URL(`polices/licences/${famille}-OFL.txt`, dossier);
+    assert.match(readFileSync(licence, "utf8"), /SIL Open Font License, Version 1\.1/);
   }
 });
 

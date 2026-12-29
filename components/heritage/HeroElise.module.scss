@@ -25,7 +25,7 @@ $gutter: max(20px, 5.9vw);
   overflow: hidden;
   background: $black;
   color: $ivory;
-  font-family: var(--hero-elise-text), Georgia, "Times New Roman", serif;
+  font-family: var(--hh-text), Georgia, "Times New Roman", serif;
 
   @media #{$desktop} {
     display: flex;
@@ -182,7 +182,7 @@ $gutter: max(20px, 5.9vw);
 .title {
   margin: 0;
   color: $ivory;
-  font-family: var(--hero-elise-title), Georgia, serif;
+  font-family: var(--hh-title), Georgia, serif;
   font-weight: 400;
   letter-spacing: -0.01em;
   line-height: 1.06;
@@ -216,7 +216,7 @@ $gutter: max(20px, 5.9vw);
 .lead {
   margin: clamp(18px, 1.9vw, 30px) 0 0;
   color: $text-soft;
-  font-family: var(--hero-elise-text), Georgia, serif;
+  font-family: var(--hh-text), Georgia, serif;
   font-size: clamp(18px, 1.55vw, 27px);
   line-height: 1.45;
 
@@ -274,7 +274,7 @@ $gutter: max(20px, 5.9vw);
   min-height: 48px;
   padding: 0.78em 1.75em;
   border-radius: 999px;
-  font-family: var(--hero-elise-text), Georgia, serif;
+  font-family: var(--hh-text), Georgia, serif;
   font-size: clamp(17px, 1.35vw, 23px);
   font-weight: 500;
   line-height: 1.1;
@@ -344,7 +344,7 @@ $gutter: max(20px, 5.9vw);
 .ctaNote {
   display: block;
   color: $champagne-soft;
-  font-family: var(--hero-elise-text), Georgia, serif;
+  font-family: var(--hh-text), Georgia, serif;
   line-height: 1.4;
   letter-spacing: 0.01em;
 

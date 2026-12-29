@@ -1,27 +1,13 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Playfair_Display, EB_Garamond } from "next/font/google";
 import { toast } from "react-toastify";
 import HeritageLogo from "./HeritageLogo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { builderOwnerUrl } from "./heritage-links";
 import { CHEMINS_UNIVERS, ancre } from "@/lib/langues";
+import { policesHeritage } from "./polices";
 import styles from "./HeritageHeader.module.scss";
-
-// Mêmes polices que le Hero Élise (fichiers identiques, servis une seule fois).
-const titleFont = Playfair_Display({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--hh-title",
-});
-const textFont = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--hh-text",
-});
 
 // Navigation progressive : tant que href vaut null, l'entrée reste un <button>
 // (aucun faux lien) et affiche « bientôt disponible ».
@@ -145,7 +131,7 @@ export default function HeritageHeader({
 
   return (
     <header
-      className={`${styles.header} ${sticky ? styles.isSticky : ""} ${titleFont.variable} ${textFont.variable}`}
+      className={`${styles.header} ${sticky ? styles.isSticky : ""} ${policesHeritage}`}
     >
       <div className={styles.bar}>
         <a

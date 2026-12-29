@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { Playfair_Display, EB_Garamond } from "next/font/google";
 import HeritageLogo from "@/components/heritage/HeritageLogo";
 import HeritageFooter from "@/components/heritage/HeritageFooter";
 import { getTextes } from "@/data/heritage-textes";
@@ -8,25 +7,13 @@ import {
   LEGAL_DRAFT,
   getLegalDocument,
 } from "@/data/heritage-legal";
+import { policesHeritage } from "@/components/heritage/polices";
 import styles from "./legal.module.scss";
 
 // Pages d'information HERITAGE (mentions légales, confidentialité, CGU, CGV).
 // Le contenu vit dans data/heritage-legal.js : le remplacer suffit, sans
 // toucher à cette page. Tant que LEGAL_DRAFT vaut true : bandeau « version
 // de travail » visible et page non indexée.
-
-const titleFont = Playfair_Display({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--hh-title",
-});
-const textFont = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--hh-text",
-});
 
 export const dynamicParams = false;
 
@@ -95,7 +82,7 @@ export default async function LegalPage({ params }) {
   const textes = getTextes("fr");
 
   return (
-    <div className={`${styles.page} ${titleFont.variable} ${textFont.variable}`}>
+    <div className={`${styles.page} ${policesHeritage}`}>
       <header className={styles.top}>
         <div className="container">
           <a href="/" className={styles.brand} aria-label="HERITAGE Hommage — accueil">

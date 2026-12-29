@@ -1,7 +1,7 @@
 "use client";
-import { Playfair_Display, EB_Garamond } from "next/font/google";
 import { toast } from "react-toastify";
 import HeritageLogo from "./HeritageLogo";
+import { policesHeritage } from "./polices";
 import styles from "./HeritageFooter.module.scss";
 import { LEGAL_SLUGS } from "@/data/heritage-legal-slugs";
 import { ancre } from "@/lib/langues";
@@ -9,20 +9,7 @@ import { ancre } from "@/lib/langues";
 // Footer HERITAGE — remplace sur /index-09 le Footer Reeni
 // (components/footers/Footer1.jsx, laissé intact pour les autres pages).
 // Logo et rameau du header (HeritageLogo), mêmes polices et mêmes variables
-// que le header (déclarations identiques : fichiers et classes partagés).
-
-const titleFont = Playfair_Display({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--hh-title",
-});
-const textFont = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--hh-text",
-});
+// que le header (polices.js).
 
 // Navigation vers les sections réelles de la landing (adresses absolues :
 // le footer est aussi affiché sur les pages d'information).
@@ -49,7 +36,7 @@ function PendingLink({ label, className, pending }) {
 
 export default function HeritageFooter({ langue, textes, marque, signature }) {
   return (
-    <footer className={`${styles.footer} ${titleFont.variable} ${textFont.variable}`}>
+    <footer className={`${styles.footer} ${policesHeritage}`}>
       <div className="container">
         <div className={styles.main}>
           <div className={styles.identity}>

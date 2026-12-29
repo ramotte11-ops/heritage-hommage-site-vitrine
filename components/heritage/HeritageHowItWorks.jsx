@@ -1,4 +1,4 @@
-import { Playfair_Display } from "next/font/google";
+import { policesHeritage } from "./polices";
 import styles from "./HeritageHowItWorks.module.scss";
 
 // Section « Comment ça marche » — transformation HERITAGE de la section Reeni
@@ -9,21 +9,13 @@ import styles from "./HeritageHowItWorks.module.scss";
 // Retirés de cette copie : sous-titre « Education », dates, intitulés
 // professionnels, textes anglais et tout le bloc « Experiences » (décision PO).
 
-// Même police que le titre du Hero Élise (fichier identique, servi une fois).
-const signatureFont = Playfair_Display({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--hh-signature",
-});
-
 // Repère stable : cible de l'entrée « Comment ça marche » du header.
 export const HOW_IT_WORKS_ID = "comment-ca-marche";
 
 export default function HeritageHowItWorks({ textes, signature }) {
   return (
     <section
-      className={`education-experience tmp-section-gapTop ${styles.howItWorks} ${signatureFont.variable}`}
+      className={`education-experience tmp-section-gapTop ${styles.howItWorks} ${policesHeritage}`}
       id={HOW_IT_WORKS_ID}
       aria-labelledby="comment-ca-marche-titre"
     >

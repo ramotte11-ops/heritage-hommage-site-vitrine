@@ -13,6 +13,7 @@
 - **Film** : l'adresse de chaque version vient des variables `HERITAGE_FILM_FR`, `HERITAGE_FILM_EN` et `HERITAGE_FILM_ES` (`data/heritage-films.js`), lues à la construction du site. Une langue sans adresse masque la section. Dépôt public : ne jamais y déposer les films ; en local, `public/film-prive/` est ignoré par Git.
 - **Hébergement du film** : Mux, dans un environnement réservé à la vitrine, distinct de celui des familles. Valeur de chaque variable : `mux:<identifiant de lecture>`. Le lecteur (`HeritageLecteur.jsx`) se charge au clic, sans traceur ni cookie, et propose « Réessayer » si la lecture échoue.
 - **Crédits du film** : affichés sous le film (`PIANO` dans `data/heritage-films.js`). Celui du piano est exigé par sa licence (CC BY 3.0) : ne pas le retirer.
+- **Polices** : servies par le site (`components/heritage/polices/`, licences OFL jointes). Ni la construction ni les pages HERITAGE n'interrogent Google.
 - **Avis de décès** : une composition par langue, `avis-deces-*` dans `public/assets/images/heritage/`.
 - **Pages d'information** : versions de travail, en français seulement.
 

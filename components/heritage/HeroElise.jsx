@@ -1,24 +1,10 @@
 "use client";
 import Link from "next/link";
 import { getImageProps } from "next/image";
-import { Playfair_Display, EB_Garamond } from "next/font/google";
 import { toast } from "react-toastify";
+import { policesHeritage } from "./polices";
 import styles from "./HeroElise.module.scss";
 import { builderCreateUrl } from "./heritage-links";
-
-// Polices auto-hébergées par Next (aucune requête vers Google côté visiteur).
-const titleFont = Playfair_Display({
-  subsets: ["latin"],
-  style: ["normal", "italic"], // police variable : toutes les graisses incluses
-  display: "swap",
-  variable: "--hero-elise-title",
-});
-const textFont = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--hero-elise-text",
-});
 
 // Même point de bascule que les styles (HeroElise.module.scss, $mobile).
 const MOBILE_MEDIA = "(max-width: 991.98px)";
@@ -68,7 +54,7 @@ export default function HeroElise({ langue, textes, bientot, lienFilm }) {
   return (
     <section
       id="home"
-      className={`${styles.hero} ${titleFont.variable} ${textFont.variable}`}
+      className={`${styles.hero} ${policesHeritage}`}
     >
       <div className={styles.media}>
         <picture>
